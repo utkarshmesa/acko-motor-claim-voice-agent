@@ -14,6 +14,7 @@ A policy holder calls Acko's claim line after an accident. The agent verifies th
 | Web call link | https://utkarshmesa.github.io/acko-motor-claim-voice-agent/ |
 | 60-second recording of one full call | TODO |
 | Pitch deck | https://claude.ai/artifact/Vy4SvZm6bAdo8Q1WeZJMHS |
+| One-pager | [one-pager.md](one-pager.md) |
 | Eval set and test log | [eval-set.md](eval-set.md) |
 | System prompt | [prompt.md](prompt.md), one prompt for English and Hindi |
 | Tool JSON | [tools/](tools/) |
@@ -80,8 +81,8 @@ flowchart LR
 | Measure | Value |
 | --- | --- |
 | Eval cases passed | TODO, out of the cases run |
-| Reply delay, median and worst | TODO, from Bolna Call History |
-| Cost per call | TODO, from Bolna |
+| Reply delay, median and worst | 0.26 s and 0.49 s without a lookup (79 turns). After a lookup starts: 0.80 s and 1.07 s (21 lookups). From Bolna's logs, AI request to first voice, so callers wait longer than this |
+| Cost per call | Median $0.070, lowest $0.035, highest $0.222, over 14 voice calls. Charges may not be final |
 
 ## Set-up
 
@@ -102,7 +103,7 @@ flowchart LR
 - The pack has no slow or 500 record. The failure path is tested with a copy of the tool that uses a wrong key, which returns 401. A slow reply can only be observed, not forced.
 - Only the prompt stops the agent reading out another customer's claim. In production, the API should enforce it.
 - A policy number and date of birth can both be known by someone else. In production, add a one-time code.
-- The agent offers a renewal call, but no tool books one.
+- The agent offers a renewal call and says the team will call, but no tool books one. A real launch must pass these callers to the renewal team.
 - The general exam brief asks for a Telegram or email message. The sandbox has no endpoint for that, and the Acko assignment lists only three tools, so the agent sends none.
 - A web call has no phone line, so the handover can't ring anyone there. Transfer needs a phone call.
 - The greeting no longer says the call is recorded. She says so if asked, and the call page says so. A real launch should add a recording notice before she answers.

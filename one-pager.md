@@ -1,0 +1,47 @@
+# One-pager: Asha, a voice agent for Acko's motor claim line
+
+Mesa School, MRS #4, Section B. Utkarsh Bijraniya, 23 December 2026. A student project on a mock API, not affiliated with Acko.
+
+**What she does.** A policy holder calls after an accident. Asha checks the policy number and date of birth, then registers a claim or gives a claim's status, in English, Hindi or Hinglish. Injury, a dispute or two failed checks go straight to a supervisor.
+
+**Try her:** https://utkarshmesa.github.io/acko-motor-claim-voice-agent/ (17 test cases are listed beside the call button)
+
+| Item | Where |
+| --- | --- |
+| Agent ID | `8ceaf357-342f-4c25-98aa-8891d0f5244b` |
+| Prompt, version 15 | [prompt.md](prompt.md) |
+| Tool JSON | [tools/](tools/) |
+| Eval set and test log | [eval-set.md](eval-set.md) |
+| Pitch deck | https://claude.ai/artifact/Vy4SvZm6bAdo8Q1WeZJMHS |
+
+## Results
+
+| Measure | Result, 23 December 2026 |
+| --- | --- |
+| Cases | See the [test log](eval-set.md): every case, what failed, and what is still open |
+| Start of a reply | Median 0.26 s, worst 0.49 s, over 79 turns without a lookup |
+| Answer after a lookup | Median 0.80 s, worst 1.07 s, over 21 lookups. She says "just a moment" first |
+| Cost of a call | Median $0.070, lowest $0.035, highest $0.222 |
+| Length of a call | Median 1 min 36 s |
+
+The delays are from Bolna's logs, from the AI request to the first voice. They leave out speech recognition and playback, so callers wait longer than this. Two calls went silent for 15 to 16 seconds, both after a handover failed because a web call has no phone line.
+
+## What broke, and what we changed
+
+| What happened | Why | Fix |
+| --- | --- | --- |
+| She made up a claim's status in 4 of 4 chats | She answered without looking it up | She must call the status tool before saying anything |
+| She gave a caller another customer's claim number as their new one, twice | That number was an example in our own prompt | No claim number anywhere in the prompt or tools |
+| A caller hung up angry after hearing their policy number three times | Our read-back rule demanded it every time | Confirm it once, then never say it again |
+| "One lakh one hundred one" was refused | She was counting six digits, and miscounting | She reads back what she heard, and the caller confirms |
+| She said the RC copy could go to the surveyor, which no record says | She was guessing | A closed list of what she knows. For the rest: "I don't have that information" |
+
+## Business case
+
+Acko had 170,367 motor claims in FY26, about 467 a day ([filing](https://acko-cms.ackoassets.com/Public_Disclosure_Q4_2025_26_d11ebbad81.pdf), p.45). A call with Asha cost a median of $0.07 today (14 voice calls, about $0.05 a minute; Bolna may still adjust the charges). How many of those claims start with a phone call isn't public, so the pilot should measure that first.
+
+## Not proven yet
+
+- A handover that rings a real phone. A web call has no phone line, so there she says the line and the call ends.
+- The mock API saves nothing, so a claim filed in a call can't be looked up later.
+- Only the prompt stops her sharing another customer's claim. In production the API should block it.
