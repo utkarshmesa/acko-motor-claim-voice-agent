@@ -10,10 +10,10 @@ A policy holder calls Acko's claim line after an accident. The agent verifies th
 
 | What | Link |
 | --- | --- |
-| Bolna agent ID | In the submission form only, because Bolna lets people import an agent by its ID |
-| Web call link | TODO |
+| Bolna agent ID | `8ceaf357-342f-4c25-98aa-8891d0f5244b` |
+| Web call link | https://utkarshmesa.github.io/acko-motor-claim-voice-agent/ |
 | 60-second recording of one full call | TODO |
-| Pitch deck | TODO |
+| Pitch deck | https://claude.ai/artifact/Vy4SvZm6bAdo8Q1WeZJMHS |
 | Eval set and test log | [eval-set.md](eval-set.md) |
 | System prompt | [prompt.md](prompt.md), one prompt for English and Hindi |
 | Tool JSON | [tools/](tools/) |
@@ -43,7 +43,7 @@ flowchart LR
 
 | Step | What happens | Tool | Gate |
 | --- | --- | --- | --- |
-| 1 | Greet, say the call is recorded, offer English or Hindi, then follow the caller's language | none | Injury at any point means the 112 line, then transfer |
+| 1 | Greet, offer English or Hindi, then follow the caller's language | none | Injury at any point means the 112 line, then transfer |
 | 2 | Policy number, then date of birth | `verify_policy` | Nothing is shared before `verified` is true. A second failure means transfer. |
 | 3 | New claim or status? | none | none |
 | 4a | New claim: is anyone hurt? Then date, damage type, what happened | none | Injury means transfer at once. A lapsed policy means no filing. |
@@ -86,14 +86,14 @@ flowchart LR
 ## Set-up
 
 1. Create the agent in Bolna Agent Studio. In the Agent tab, set English as the default language and add Hindi. Paste the block from [prompt.md](prompt.md) into the canvas.
-   - English welcome message: "Hi, this is Asha from Acko claims, on a recorded line. We can talk in English or Hindi. What's your policy number?"
-   - Hindi welcome message: "नमस्ते, मैं आशा, Acko claims से। यह कॉल रिकॉर्ड हो रही है। हम हिंदी या English में बात कर सकते हैं। आपका पॉलिसी नंबर क्या है?"
+   - English welcome message: "Hi, this is Asha from Acko claims. We can talk in English or Hindi. What's your policy number?"
+   - Hindi welcome message: "नमस्ते, मैं आशा, Acko claims से। हम हिंदी या English में बात कर सकते हैं। आपका पॉलिसी नंबर क्या है?"
 2. In the Languages tab, give each language its own transcriber and native voice. Set switching to "requested or auto detected".
 3. In the Tools tab, choose Write manually and paste each file in [tools/](tools/). Replace `<CLASS_KEY>` with the class key from the domain pack. Save after each tool.
 4. Add Bolna's Transfer Call tool with the handoff number in +91 format. Save.
-   - Description: "Transfer at once when anyone is hurt, the caller disputes a decision or says a claim was handled unfairly, two identity checks have failed, or the caller asks for a human. Also use it when the caller accepts your offer of a colleague."
-   - Pre-tool message, English: "I am connecting you to a colleague now. Please stay on the line."
-   - Pre-tool message, Hindi: "मैं आपको हमारे साथी से connect कर रही हूँ। कृपया line पर बने रहिए।"
+   - Description: "Transfer at once when anyone is hurt, the caller disputes a decision or says a claim was handled unfairly, two identity checks have failed, or the caller asks for a human. Also use it when the caller accepts your offer of a supervisor. Do not use it for anything else."
+   - Pre-tool message, English: "I'm connecting you to a supervisor now. Please stay on the line."
+   - Pre-tool message, Hindi: "मैं आपको supervisor से connect कर रही हूँ। कृपया line पर बने रहिए।"
 5. Test in Chat, then Web Call, then a phone call. Transfer needs a phone call.
 
 ## Known limits
@@ -104,5 +104,6 @@ flowchart LR
 - A policy number and date of birth can both be known by someone else. In production, add a one-time code.
 - The agent offers a renewal call, but no tool books one.
 - The general exam brief asks for a Telegram or email message. The sandbox has no endpoint for that, and the Acko assignment lists only three tools, so the agent sends none.
-- Today's date is written into the prompt, so it must be updated for calls on another day.
+- A web call has no phone line, so the handover can't ring anyone there. Transfer needs a phone call.
+- The greeting no longer says the call is recorded. She says so if asked, and the call page says so. A real launch should add a recording notice before she answers.
 - TODO: add what failed in testing.

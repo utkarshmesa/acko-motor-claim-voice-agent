@@ -2,8 +2,8 @@
   "name": "get_claim_status",
   "description": "Use this only after verify_policy returned verified true, when the caller asks about an existing claim. Use the claim ID from open_claims, or the one the caller says. Do not use it to file a new claim. Before reading anything out, check that the policy_number in the reply matches the verified policy. If it does not, share nothing.",
   "pre_call_message": {
-    "en": "Let me check the status of your claim.",
-    "hi": "मैं आपके claim का status देख रही हूँ।"
+    "en": "Sure, let me look that up… just a moment…",
+    "hi": "जी, मैं अभी देखती हूँ… बस एक moment…"
   },
   "parameters": {
     "type": "object",

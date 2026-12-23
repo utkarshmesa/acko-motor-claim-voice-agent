@@ -2,8 +2,8 @@
   "name": "file_claim",
   "description": "Use this to register a new claim only when all of these are true: verify_policy returned verified true, policy_status is active, nobody is hurt, you have the incident date, damage type and a short description, you read all four details back, and the caller then said a clear yes. Never use it after maybe, silence or an unclear answer. After it succeeds or gives no reply, never use it again for the same accident. Use it again only if it said a field is wrong, or for a different accident, after a new read-back and a new clear yes.",
   "pre_call_message": {
-    "en": "Thank you. I am registering your claim now.",
-    "hi": "धन्यवाद। मैं आपका claim दर्ज कर रही हूँ।"
+    "en": "Thank you. I'm registering it for you now… just a moment…",
+    "hi": "धन्यवाद। मैं आपका claim दर्ज कर रही हूँ… बस एक moment…"
   },
   "parameters": {
     "type": "object",
@@ -14,7 +14,7 @@
       },
       "incident_date": {
         "type": "string",
-        "description": "Date of the incident in YYYY-MM-DD format, on or before 2026-12-23."
+        "description": "Date of the incident in YYYY-MM-DD format, not after today."
       },
       "damage_type": {
         "type": "string",
