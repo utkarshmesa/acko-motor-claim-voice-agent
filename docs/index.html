@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call Asha, a motor claim voice agent</title>
+<meta name="description" content="A student project: call an AI voice agent that files a mock motor claim or checks its status, in English or Hindi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<style>
+  :root {
+    --road: #dfe4e8;
+    --stone: #fbfcfc;
+    --cap: #f6c417;
+    --ink: #1d2733;
+    --soft: #4b5866;
+    --line: #b9c2ca;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--road);
+    color: var(--ink);
+    font: 400 1.125rem/1.55 Mukta, "Nirmala UI", Arial, sans-serif;
+  }
+  main {
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 2.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 4rem;
+    align-items: start;
+  }
+  h1 { font-weight: 800; font-size: 2.75rem; line-height: 1.08; margin: 0 0 1rem; }
+  h2 { font-weight: 800; font-size: 1.375rem; line-height: 1.2; margin: 0; }
+  p { margin: 0 0 1rem; max-width: 34rem; }
+  .call { margin: 1.75rem 0; min-height: 5rem; }
+  .waiting {
+    border: 2px dashed var(--line);
+    border-radius: .5rem;
+    padding: 1rem 1.25rem;
+    margin: 0;
+  }
+  .hint { color: var(--soft); font-size: 1rem; }
+
+  .stones { display: grid; gap: 1.5rem; }
+  .stone {
+    background: var(--stone);
+    border-radius: 5rem 5rem .25rem .25rem;
+    overflow: hidden;
+    text-align: center;
+  }
+  .stone h2 { background: var(--cap); padding: 1.35rem 3.5rem .85rem; }
+  .stone .body { padding: 1rem 1.5rem 1.4rem; }
+  .number {
+    font-weight: 800;
+    font-size: 3.5rem;
+    line-height: 1.1;
+    letter-spacing: .16em;
+    margin: 0 -.16em .1rem 0;
+    max-width: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .stone p { margin-left: auto; margin-right: auto; }
+  .born { font-weight: 600; margin-bottom: .75rem; }
+  .say { margin-bottom: 0; }
+
+  footer {
+    grid-column: 1 / -1;
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--line);
+    color: var(--soft);
+    font-size: 1rem;
+  }
+  footer p { max-width: 46rem; margin-bottom: .4rem; }
+  a { color: inherit; text-underline-offset: .2em; }
+  a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  @media (max-width: 52rem) {
+    main { grid-template-columns: minmax(0, 1fr); padding: 2rem 1.25rem; row-gap: 1.5rem; }
+    h1 { font-size: 2.125rem; }
+    .number { font-size: 2.75rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h1>Call Asha about a car claim</h1>
+    <p>Asha is an AI voice agent. She can register a new motor claim or tell you where an existing one stands, in English or Hindi.</p>
+    <div class="call" id="call">
+      <p class="waiting" id="status">The call button isn’t switched on yet. Please check back soon.</p>
+    </div>
+    <p class="hint">Your browser will ask to use the microphone. Chrome with headphones works best. Calls are recorded, so please use only the made-up callers shown here.</p>
+  </section>
+
+  <section class="stones" aria-label="Callers you can play">
+    <article class="stone">
+      <h2>Be Suresh and file a claim</h2>
+      <div class="body">
+        <p class="number" aria-label="Policy number 1 0 0 1 0 1">100101</p>
+        <p class="born">Born 22 May 1980</p>
+        <p class="say">“My rear bumper was hit at a signal yesterday. Nobody is hurt.”</p>
+      </div>
+    </article>
+    <article class="stone">
+      <h2>Be Kavita and check a claim</h2>
+      <div class="body">
+        <p class="number" aria-label="Policy number 1 0 0 1 0 2">100102</p>
+        <p class="born">Born 3 September 1987</p>
+        <p class="say">“Where is my claim?” Then try <span lang="hi">“अब हिंदी में बताइए।”</span></p>
+      </div>
+    </article>
+  </section>
+
+  <footer>
+    <p>A Mesa School student project by Utkarsh Bijraniya. All policies, people and claims are made up. This is not Acko’s website or claim line, and no real claim is filed.</p>
+    <p><a href="https://github.com/utkarshmesa/acko-motor-claim-voice-agent">How it was built, with the test results</a></p>
+  </footer>
+</main>
+
+<script>
+  // The public key can only start calls from this site, within its own limits.
+  // Never put a Bolna API key (it starts with "bn-") in this file.
+  const PUBLIC_KEY = "";
+  const AGENT_ID = "";
+
+  if (PUBLIC_KEY.startsWith("pk_") && AGENT_ID) {
+    const box = document.getElementById("call");
+    const status = document.getElementById("status");
+    const widget = document.createElement("bolna-widget");
+    const settings = {
+      "agent-id": AGENT_ID, "public-key": PUBLIC_KEY, variant: "card",
+      heading: "Start the call", subheading: "Speak in English or Hindi", color: "#1d2733"
+    };
+    for (const name in settings) widget.setAttribute(name, settings[name]);
+    widget.addEventListener("error", (event) => {
+      status.hidden = false;
+      status.textContent = "The call didn’t start (" + event.detail.code + "). Allow the microphone, then try again.";
+    });
+    widget.addEventListener("call-start", () => { status.hidden = true; });
+    status.hidden = true;
+    box.prepend(widget);
+
+    const script = document.createElement("script");
+    script.src = "https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js";
+    script.async = true;
+    script.onerror = () => {
+      status.hidden = false;
+      status.textContent = "The call button couldn’t load. Check your connection and reload the page.";
+    };
+    document.body.append(script);
+  }
+</script>
+</body>
+</html>
