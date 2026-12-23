@@ -81,7 +81,7 @@ flowchart LR
 
 | Measure | Value |
 | --- | --- |
-| Eval cases passed | 16 of 17 when last run, some in chat only. Case 17 (no silence while she checks) is open. Details in [eval-set.md](eval-set.md) |
+| Eval cases passed | 16 of 17 when last run: 12 by voice, 4 in chat. Case 17 (no silence while she checks) showed a fault by voice. It has been changed and needs a voice recheck. Details in [eval-set.md](eval-set.md) |
 | Reply delay, median and worst | 0.26 s and 0.49 s without a lookup (79 turns). With a lookup: "just a moment" at 0.23 s, the answer at 4.3 s and 5.2 s (20 turns). From Bolna's logs, AI request to first voice, so callers wait longer than this |
 | Cost per call | Median $0.070, lowest $0.035, highest $0.222, over 14 voice calls. Charges may not be final |
 

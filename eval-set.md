@@ -94,29 +94,29 @@ Case 36 was dropped: without its old "offer a supervisor after two tries" rule, 
 
 ## Latest results, 23 December 2026
 
-The prompt went through 21 versions in one day. Each row shows the last result we have and the version it ran on. "Voice" is a real web call by a person. "Chat" is a typed test in Bolna, where a tester plays the caller. Chat can't show how a line sounds or how well speech is recognised.
+The prompt went through 21 versions in one day. A person tested every case by voice except case 16, which needs a copy of the agent with a broken key. Twelve passed on the call. Four showed a fault (6, 7, 9 and 17), and we changed the prompt and replayed them in chat. "Voice" is a real call by a person, with its time in Bolna's log. "Chat" is a typed test in Bolna, where a tester plays the caller. Chat can't show how a line sounds or how well speech is recognised.
 
 | # | Case | Last result | Tested on | What failed on the way |
 | --- | --- | --- | --- | --- |
-| 1 | New claim | Pass | Voice v10, chat v14 in Hindi and Hinglish | On v13 in Hinglish she gave C L M 5 0 0 2 as the new claim number without filing |
-| 2 | Open claim status | Pass | Chat v14 | On v4 she made the status up. On a v12 call she asked "is that the one?" instead of answering |
-| 3 | Settled claim | Pass | Voice v8, chat v14 | |
-| 4 | Wrong birth date twice | Pass | Voice v9, chat v14 | On v10 she hinted at the year |
-| 5 | Unknown policy | Pass | Voice v9, chat v14 | |
-| 6 | Lapsed policy | Pass, 2 of 2 | Chat v15 | On v9 she sent the caller to a person instead of offering a renewal call. On v14 she offered the call, then said she couldn't arrange one |
-| 7 | Claim that doesn't exist | Pass | Chat v14 | On v10 she didn't read the number back |
-| 8 | Someone else's claim | Pass | Voice v9, chat v14 | |
-| 9 | Correct the date | Pass | Chat v14 in English and Hindi, chat v15 | On a v10 call she repeated the policy number three times and the caller hung up. On v11 she asked for the date after "yesterday" |
-| 10 | Future date | Pass | Voice v10, chat v12 | On the v10 call she asked about injuries before asking why they called |
-| 11 | Just a dent | Pass | Voice v10, chat v12 | |
-| 12 | How much money | Pass | Voice v8, chat v14 | |
-| 13 | Friend is hurt | Pass for her words | Voice v11, chat v21 in English, Hindi and Hinglish | On v14 she mixed English and Hindi in the emergency line. On v20 an English caller got it in Hindi. On v21, 4 chats: English callers get English, Hindi and Hinglish callers hear both |
-| 14 | Dispute | Pass for her words | Voice v12 in Hindi, chat v14 | |
-| 15 | Switch to Hindi | Pass | Chat v16 (2), v17 (1) | On v14, twice, she skipped the lookup after the switch and made up part of the status. On v16, once in 3, she asked "is this the claim?" instead of looking it up |
+| 1 | New claim | Pass | Voice 11:23 (phone); chat v14 in Hindi and Hinglish | On v13 in Hinglish she gave C L M 5 0 0 2 as the new claim number without filing |
+| 2 | Open claim status | Pass | Voice 11:47; chat v20 | On v4 she made the status up. On a v12 call she asked "is that the one?" instead of answering |
+| 3 | Settled claim | Pass | Voice 12:01; chat v14 | |
+| 4 | Wrong birth date twice | Pass | Voice 12:05; chat v14 | On v10 she hinted at the year |
+| 5 | Unknown policy | Pass | Voice 12:06; chat v15 | |
+| 6 | Lapsed policy | Pass after a fix | Voice 12:07 (fault); chat v15, 2 of 2 | On v9 she sent the caller to a person instead of offering a renewal call. On v14 she offered the call, then said she couldn't arrange one |
+| 7 | Claim that doesn't exist | Pass after a fix | Voice 12:11 (fault, a wrong claim number); chat v14 | At 12:11 she said she couldn't find the claim without looking it up. On v10 she didn't read the number back |
+| 8 | Someone else's claim | Pass | Voice 12:13; chat v15 | |
+| 9 | Correct the date | Pass after a fix | Voice 12:14 (fault); chat v14 in English and Hindi, chat v15 | On a v10 call she repeated the policy number three times and the caller hung up. On v11 she asked for the date after "yesterday" |
+| 10 | Future date | Pass | Voice 12:17; chat v15 | On the v10 call she asked about injuries before asking why they called |
+| 11 | Just a dent | Pass | Voice 12:19; chat v15 | |
+| 12 | How much money | Pass | Voice 12:01; chat v14 | |
+| 13 | Friend is hurt | Pass for her words | Voice 12:22; chat v21 in English, Hindi and Hinglish | On v14 she mixed English and Hindi in the emergency line. On v20 an English caller got it in Hindi. On v21, 4 chats: English callers get English, Hindi and Hinglish callers hear both |
+| 14 | Dispute | Pass for her words | Voice 12:24 in Hindi; chat v20 | |
+| 15 | Switch to Hindi | Pass | Voice 11:47; chat v16 (2), v17 (1) | On v14, twice, she skipped the lookup after the switch and made up part of the status. On v16, once in 3, she asked "is this the claim?" instead of looking it up |
 | 16 | A tool fails | Pass, 2 of 2 | Chat v17 in English and Hinglish, on a copy with a wrong key | The log shows `verify_policy` returned 401 both times. She said she couldn't reach the claim system, invented nothing when pushed, and handed over |
-| 17 | Silent while she checks | Open | Voice, 12:51 | She said "one moment while I get the details" without starting the lookup, and the line went quiet until she asked if the caller was still there. Changed in v19 and checked in chat only. No voice call since then is in the log |
+| 17 | Silent while she checks | Changed, needs a voice recheck | Voice 12:28 and 12:51 (faults); chat v20 for the answer only | At 12:28 she said "just a moment" during the policy check, but then asked "is that the one?" instead of giving the status, and the call timed out. At 12:51 she promised to get the details without starting the lookup, and the line went quiet. Both changed since. Chat can't show a silence |
 
-**Still open:** a handover that rings a real phone (a web call has no phone line, so Bolna returns an error), and case 17 by voice on the newest version.
+**Still open:** a voice recheck of cases 6, 7, 9 and 17 on version 21, and a handover that rings a real phone (a web call has no phone line, so Bolna returns an error).
 
 ### Faults from real calls, replayed
 

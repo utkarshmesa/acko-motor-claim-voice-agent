@@ -8,18 +8,18 @@ For Acko's head of customer support. Asha is a student project on a test system 
 
 **How we tested, 23 December 2026**
 
-- **Voice calls by a person.** We measured 14: 13 on the web and 1 by phone.
+- **Voice calls by a person.** Every case except 16 was tried by voice. The delays and costs below come from 14 of these calls, 13 on the web and 1 by phone.
 - **Typed chats.** A tester played the caller. Chat checks what she says and looks up, not how well she hears.
 - **A copy with a broken key.** This cut her off from the claim system, to see if she would invent an answer.
 
 We wrote the expected result for each case before testing. A pass means the right words, the right lookup and nothing forbidden.
 
-**Result: 16 of 17 cases passed when last run.** Ten have a pass on a voice call. Six passed in chat only. Case 17, no silence during a lookup, is open.
+**Result: 16 of 17 cases passed when last run.** Twelve passed on a voice call. Three showed a fault by voice (6, 7 and 9) and passed in chat after a fix. Case 16, a broken claim system, passed in chat. Case 17, no silence during a lookup, was tried by voice twice and showed a fault both times. We changed her instructions, but have not repeated it by voice.
 
 | | What the tests show |
 | --- | --- |
-| **Proven, on test data** | By voice: she registered a claim after a clear yes, refused to share another customer's claim, gave no amount, and stopped after two failed identity checks |
-| **Partly proven** | In chat only: an open claim's visit and documents, a lapsed policy, an unknown claim, a corrected date, the switch to Hindi, and a broken claim system. For an injury or dispute, she said the right words, but no phone rang |
+| **Proven, on test data** | By voice: she registered a claim after a clear yes, gave an open claim's visit and documents, switched to Hindi and back, refused to share another customer's claim, gave no amount, and stopped after two failed identity checks |
+| **Partly proven** | Fixed after a voice call and passed in chat since: a lapsed policy, an unknown claim and a corrected date. In chat only: a broken claim system. For an injury or dispute, she said the right words, but no phone rang |
 | **Not proven** | A handover that rings a real phone. No silence during a lookup. Real callers, real claim records, satisfaction and savings |
 
 **One limit matters most.** We changed her instructions after each fault, so the passes come from different versions. We have no record of all 17 cases being rerun on the live version, 21. We would do that before the pilot.
