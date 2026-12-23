@@ -30,6 +30,7 @@ Every test of Asha on 23 December 2026, taken from Bolna's call log: 21 voice ca
 
 | File | What it holds |
 | --- | --- |
+| [tool-calls.md](tool-calls.md) | The exact values sent to each tool and the replies, for the 23 calls and chats linked above |
 | [voice-calls.md](voice-calls.md) | 21 voice calls and attempts, each with our verdict |
 | [chats-1100-to-1129.md](chats-1100-to-1129.md) | 48 chats |
 | [chats-1130-to-1159.md](chats-1130-to-1159.md) | 65 chats |
@@ -42,7 +43,7 @@ Every test of Asha on 23 December 2026, taken from Bolna's call log: 21 voice ca
 - "Asha" is the agent and "Caller" is a person or a tester. The policies, names and claims are mock data.
 - Faults are kept. The chats ran while we were changing her instructions, so early ones show problems that were fixed later. The [changelog](../prompt.md) says what changed in each version.
 - "Heard, but not passed to Asha" is Bolna's own note: it caught the words but didn't send them on.
-- Tool lines show the tool and the reply code only. The values sent are in Bolna's own log.
+- Tool lines in the transcripts show the tool and the reply code. The values sent and the replies are in [tool-calls.md](tool-calls.md).
 - Chats show what she said and which tools ran. They can't show pauses, pronunciation or how well speech was recognised.
 - The handover phone number is left out of the transfer tool's name.
 - The expected results and what went wrong on the way are in the [eval set](../eval-set.md).

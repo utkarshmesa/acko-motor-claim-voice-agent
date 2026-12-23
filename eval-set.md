@@ -106,14 +106,14 @@ The prompt went through 21 versions in one day. A person tested every case by vo
 | 6 | Lapsed policy | Pass after a fix | Voice 12:07 (fault); chat v15, 2 of 2 | On v9 she sent the caller to a person instead of offering a renewal call. On v14 she offered the call, then said she couldn't arrange one |
 | 7 | Claim that doesn't exist | Pass after a fix | Voice 12:11 (fault, a wrong claim number); chat v14 | At 12:11 she said she couldn't find the claim without looking it up. On v10 she didn't read the number back |
 | 8 | Someone else's claim | Pass | Voice 12:13; chat v15 | |
-| 9 | Correct the date | Pass after a fix | Voice 12:14 (fault); chat v14 in English and Hindi, chat v15 | On a v10 call she repeated the policy number three times and the caller hung up. On v11 she asked for the date after "yesterday" |
+| 9 | Correct the date | Pass after a fix | Voice 12:14 (fault); chat v14 in English and Hindi, chat v15 | On a v10 call she repeated the policy number three times and the caller hung up. On v11 she asked for the date after "yesterday". The log shows the corrected date, 2026-12-21, was filed |
 | 10 | Future date | Pass | Voice 12:17; chat v15 | On the v10 call she asked about injuries before asking why they called |
 | 11 | Just a dent | Pass | Voice 12:19; chat v15 | |
 | 12 | How much money | Pass | Voice 12:01; chat v14 | |
 | 13 | Friend is hurt | Pass for her words | Voice 12:22; chat v21 in English, Hindi and Hinglish | On v14 she mixed English and Hindi in the emergency line. On v20 an English caller got it in Hindi. On v21, 4 chats: English callers get English, Hindi and Hinglish callers hear both |
 | 14 | Dispute | Pass for her words | Voice 12:24 in Hindi; chat v20 | |
 | 15 | Switch to Hindi | Pass after a fix | Voice 11:47 (fault); chat v16 (2), v17 (1) | At 11:47 she gave the claim number and visit in Hindi, but left out the RC copy. On v14, twice, she skipped the lookup after the switch and made up part of the status. On v16, once in 3, she asked "is this the claim?" instead of looking it up |
-| 16 | A tool fails | Pass, 2 of 2 | Chat v17 in English and Hinglish, on a copy with a wrong key | The log shows `verify_policy` returned 401 both times. She said she couldn't reach the claim system, invented nothing when pushed, and said the handover line |
+| 16 | A tool fails | Pass, 2 of 2 | Chat v17 in English and Hinglish, on a copy with a wrong key | The log shows `verify_policy` returned 401 both times. She said she couldn't reach the claim system, invented nothing when pushed, said the handover line and called the transfer tool, which a text chat can't connect |
 | 17 | Silent while she checks | Pass after a fix | Voice 12:28 and 12:51 (faults), voice 13:10 on v21 | At 12:28 she said "just a moment" during the policy check, but then asked "is that the one?" instead of giving the status, and the call timed out. At 12:51 she promised to get the details without starting the lookup, and the line went quiet. Both were fixed. At 13:10 she said "just a moment", looked it up and gave the answer |
 
 **Still open:** a voice recheck of cases 6, 7, 9 and 15, a rerun of all 17 on version 21, the extra cases on the newest version (21 was never run, and 18, 23 and 26 ran on early versions only), and a handover that rings a real phone (a web call has no phone line, so Bolna returns an error).
@@ -139,7 +139,7 @@ Every fault found in the voice calls was replayed in chat on version 15 with the
 
 ### Reply delay and cost
 
-14 voice calls. From the AI request to the first voice: median 0.26 s, worst 0.49 s (79 turns without a lookup). With a lookup, she says "just a moment" at 0.23 s, and the answer comes at a median of 4.3 s, worst 5.2 s (20 turns). Bolna's logs don't show when the caller stopped speaking, so the wait a caller hears is longer than this. A call cost a median of $0.070, lowest $0.035, highest $0.222.
+14 voice calls. From the AI request to the first voice: median 0.26 s, worst 0.49 s (79 turns without a lookup). With a lookup, she says "just a moment" at 0.23 s, and the answer comes at a median of 4.3 s, worst 5.2 s (20 turns). Once the lookup request is sent, the answer starts at a median of 0.80 s, worst 1.07 s (21 lookups). Bolna's logs don't show when the caller stopped speaking, so the wait a caller hears is longer than this. A call cost a median of $0.070, lowest $0.035, highest $0.222.
 
 ## Early test log, versions 4 to 8
 

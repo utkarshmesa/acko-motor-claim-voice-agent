@@ -18,6 +18,7 @@ A policy holder calls Acko's claim line after an accident. The agent verifies th
 | Proof, risks and pilot plan | [proof-risks-pilot.md](proof-risks-pilot.md) |
 | Eval set and results | [eval-set.md](eval-set.md) |
 | Full test logs, calls and chats | [test-logs/](test-logs/README.md) |
+| Exact values sent to each tool | [test-logs/tool-calls.md](test-logs/tool-calls.md) |
 | System prompt | [prompt.md](prompt.md), one prompt for English and Hindi |
 | Tool JSON | [tools/](tools/) |
 
@@ -72,7 +73,7 @@ flowchart LR
 | --- | --- | --- |
 | LLM | Gemma 4 26B, Bolna's default | Low cost, routed in India, and not affected by the GPT-4.1 mini shutdown on 31 Dec 2026 |
 | STT | English: Deepgram nova-3. Hindi: Bolna Syl | Bolna's defaults for each language. Its docs list nova-3 as English only |
-| TTS | ElevenLabs Turbo/Flash v2.5. English: Tarini. Hindi: Tripti | A native Indian voice for each language. Tarini is described as trained on numbers |
+| TTS | ElevenLabs Flash v2.5. English: Tarini. Hindi: Tripti | A native Indian voice for each language. Tarini is described as trained on numbers |
 | Telephony | Plivo / Bolna web call | Default |
 | Temperature | 0.3 | Same facts and rules on every call |
 | Clarity | Background noise off, English voice speed 0.9 | On the first phone call the policy number was hard to hear |
