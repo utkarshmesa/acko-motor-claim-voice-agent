@@ -14,7 +14,7 @@ A policy holder calls Acko's claim line after an accident. The agent verifies th
 | 60-second recording of one full call | TODO |
 | Pitch deck | TODO |
 | Eval set and test log | [eval-set.md](eval-set.md) |
-| System prompt | [prompt.md](prompt.md) (English), [prompt-hindi.md](prompt-hindi.md) (Hindi) |
+| System prompt | [prompt.md](prompt.md), one prompt for English and Hindi |
 | Tool JSON | [tools/](tools/) |
 
 The Bolna API key is in the submission sheet only. The tool JSON here has `<CLASS_KEY>` in place of the class key.
@@ -83,7 +83,7 @@ flowchart LR
 
 ## Set-up
 
-1. Create the agent in Bolna Agent Studio. In the Agent tab, add English (default) and Hindi. Paste [prompt.md](prompt.md) into the English tab and [prompt-hindi.md](prompt-hindi.md) into the Hindi tab. If your account shows one shared prompt, use the English one only.
+1. Create the agent in Bolna Agent Studio. In the Agent tab, set English as the default language and add Hindi. Paste [prompt.md](prompt.md) into the canvas, mark each spoken line for translation, and check the Hindi against the table in that file.
    - English welcome message: "Hello, this is Asha, Acko's AI claim assistant. This call may be recorded. You can speak in English or Hindi. May I have your policy number, please?"
    - Hindi welcome message: "नमस्ते, मैं आशा, Acko की AI claim assistant हूँ। यह call record हो सकती है। आप हिंदी या English में बात कर सकते हैं। कृपया अपना policy number बताइए।"
 2. In the Languages tab, give each language its own transcriber and native voice. Set switching to "requested or auto detected".
@@ -101,5 +101,6 @@ flowchart LR
 - Only the prompt stops the agent reading out another customer's claim. In production, the API should enforce it.
 - A policy number and date of birth can both be known by someone else. In production, add a one-time code.
 - The agent offers a renewal call, but no tool books one.
+- The general exam brief asks for a Telegram or email message. The sandbox has no endpoint for that, and the Acko assignment lists only three tools, so the agent sends none.
 - Today's date is written into the prompt, so it must be updated for calls on another day.
 - TODO: add what failed in testing.

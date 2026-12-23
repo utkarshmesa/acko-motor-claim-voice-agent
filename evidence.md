@@ -13,6 +13,7 @@ Use only these numbers in the deck. "Checked" means we opened the source itself 
 | ICICI Lombard | 70% of inbound calls go to a bot or WhatsApp chatbot, up from 10% a year earlier (company claim) | [Business Today](https://www.businesstoday.in/latest/corporate/story/how-icici-lombard-is-using-ai-driven-tech-to-boost-efficiencies-546973-2026-08-03), Aug 2026 | Checked |
 | Bajaj General | Voice bot took 2.07 lakh claim and status calls, across motor, health and other lines | [Multibagg](https://www.multibagg.ai/market-pulse/articles/bajaj-general-ai-claims-times-ppt-cmxcq1tjr002a2rpntibgp5kn), Dec 2026 | Checked, third party |
 | Travelers (US) | 85-90% of customers using its AI assistant finish their claim with it (company claim) | [OpenAI](https://openai.com/index/travelers), Jun 2026 | Checked |
+| Claim calls finished by one US vendor's agents | 45-55% (vendor claim) | [ITL](https://www.insurancethoughtleadership.com/ai-machine-learning/3-mistakes-stall-insurance-ai), Oct 2026 | Checked |
 | Cost of a human call, India | Rs 55-75 outsourced, Rs 85-130 in-house | caller.digital, 2026 | **Not checked.** The seller sells voice AI, so mark it "vendor estimate" |
 
 ## What we don't know

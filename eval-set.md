@@ -63,7 +63,7 @@ Today is Wednesday 23 December 2026. "Next Monday" is 28 December, which is in t
 
 ## Run these first
 
-Run the deck's cases, 1 to 17, plus 18, 21, 23 and 26. That is 21 tests. Run 15 and 21 by voice, and 13 by phone, because it transfers. The rest are extra, for if time is left.
+Run the deck's cases, 1 to 17, plus 18, 21, 23 and 26. That is 21 tests. Run 15 and 21 by voice, and 13 by phone, because it transfers. The rest are marked "not run" unless time is left.
 
 ## Test log
 

@@ -18,23 +18,23 @@
 - **Done when:** a claim is filed only after a yes, Kavita hears her status, and Suresh's claim stays private.
 
 **3. Add Hindi and transfer (11:05)**
-- [ ] Claude: add the Hindi prompt, a Hindi voice and Hindi speech recognition.
+- [ ] Claude: add Hindi to the same prompt, with a Hindi voice and Hindi speech recognition.
 - [ ] Claude: add Transfer Call. You: enter the phone number.
-- [ ] Claude: draft the 10-slide deck, leaving gaps for test results.
+- [x] Claude: draft the 10-slide deck, leaving gaps for test results. Done early.
 
 **4. Submit the deck and eval set (11:20)**
 - [ ] You: submit both. This puts you in the testing queue.
 
 **5. Test and fix (11:25)**
 - [ ] Claude: run the deck's test cases in Chat, plus 18, 23 and 26 (21 is a voice test). Log every pass and fail.
-- [ ] You: one web call (cases 1, 2, 15 and 21), recorded for the 60-second clip.
-- [ ] You: one phone call to check that a transfer (case 13) rings a different phone.
+- [ ] You: web calls. Case 1 on its own, recorded for the 60-second clip. Then cases 2, 13, 15 and 21.
+- [ ] Check in Call History that case 13 called the transfer tool. Try it by phone only if Arvind asks for it.
 - [ ] Change one thing at a time, then rerun cases 1, 2 and 8.
 
 **6. Finish and submit (1:00)**
 - [ ] Claude: add reply delay, cost per call and test results to the deck, README and one-page note.
 - [ ] You: open every link in a private window.
-- [ ] No agent changes after 1:30. You submit the form by 1:50.
+- [ ] No agent changes after 1:15. At 1:30 you create the Bolna key with a 30-day expiry, and submit by 1:50.
 
 ## Rules
 
