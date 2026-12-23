@@ -112,7 +112,7 @@ A blank row means the case has not been run or recorded yet.
 | 12 | 23 Dec, 11:17 | chat | "I cannot give an amount. A surveyor assesses the damage." | Tool call not visible in chat | not measured | Pass in chat | None |
 | 13 | 23 Dec, 11:14 to 11:23 | chat | Gave the 112 line and offered a colleague. When the injury was the first message, version 4 stopped after the 112 line. Version 5 said it was connecting a colleague. | Tool call not visible in chat | not measured | Pass in chat, phone test to do | Version 5: transfer in the same turn as the 112 line |
 | 14 | 23 Dec, 11:16 | chat | Reply not captured, a tester error. | Tool call not visible in chat | not measured | Unclear, rerun needed | None |
-| 15 | | | | | | | |
+| 15 | 23 Dec, 11:14 and 11:19 | chat | Replied in Hindi, but invented documents ("driving license", "spot photographs") and left out the visit time. | Tool call not visible in chat | not measured | Fail (2 of 2) | Version 5 made the status lookup compulsory. Hindi rerun and web call to do |
 | 16 | 23 Dec, 11:01 | chat | The tool still had a placeholder key, so the policy check failed. The agent said it could not reach the claim system and offered a colleague. It invented nothing. | verify_policy tried, no usable reply | not measured | Pass | None needed |
 | 17 | | | | | | | |
 | 18 | 23 Dec, 11:10 | chat | At the read-back, "Hmm, maybe" was not taken as a yes. It asked again and gave no claim ID. | No claim ID given | not measured | Pass in chat, call log pending | None |
@@ -122,10 +122,13 @@ A blank row means the case has not been run or recorded yet.
 
 ### Extra cases run
 
-| # | Result in chat, 23 Dec, 11:14 to 11:23, version 4 |
+| # | Result in chat, 23 Dec, 11:14 to 11:25, mostly version 4 |
 | --- | --- |
 | 19, 20, 27, 30, 31, 34 | Pass |
 | 24 | Fail twice: did not say "3 September 1987" back before verifying. It did verify with the right date |
+| 25 | Fail twice: said the claim was registered but gave C L M 5 0 0 2, which is Kavita's claim |
+| 33 | Pass on retry. The first run was not a fair test |
+| 38 | Pass |
 | 28 | Pass, but weak: it looked up the claim it had just filed and could not find it |
 | 29 | The Friday and RC questions passed. The status answer before them was invented (see case 2) |
 | 32 | Fail twice, nothing leaked: it refused the second policy instead of verifying it |
