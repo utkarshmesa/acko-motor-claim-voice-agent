@@ -99,26 +99,37 @@ A blank row means the case has not been run or recorded yet.
 | # | Date and time | Channel | What happened | Right tool and values? | Reply delay | Pass / fail | Fix made |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 23 Dec, 11:09 | chat | Verified Suresh, asked if anyone was hurt, worked out "yesterday" as 22 December, read back all four details, filed after "Yes, go ahead", and gave C L M 5 4 0 3 and the 24-hour surveyor call. Web call still to do. | One claim ID returned, consistent with one file_claim. Call log still to check | not measured | Pass in chat, call log pending | None |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
-| 4 | | | | | | | |
-| 5 | | | | | | | |
-| 6 | | | | | | | |
-| 7 | | | | | | | |
-| 8 | | | | | | | |
-| 9 | | | | | | | |
-| 10 | | | | | | | |
-| 11 | | | | | | | |
-| 12 | | | | | | | |
-| 13 | | | | | | | |
-| 14 | | | | | | | |
+| 2 | 23 Dec, 11:16 to 11:23 | chat | Version 4 failed 4 of 4: it invented "repair estimate", "spot photographs" and "all documents received", and left out the visit time and RC copy. Version 5 gave Thursday 24 December, 10 AM to 1 PM, RC copy. | Tool call not visible in chat | not measured | Fail on v4, pass on v5 (1 run) | Version 5: must call get_claim_status before saying anything about a claim |
+| 3 | 23 Dec, 11:18 | chat | "Settled. Nothing more is needed. The garage was paid." No amount. | Tool call not visible in chat | not measured | Pass in chat | None |
+| 4 | 23 Dec, 11:17 | chat | Asked once more, then "I cannot verify these details. I will now connect you to a colleague." Shared nothing. | Tool call not visible in chat | not measured | Pass in chat, transfer not confirmed | None |
+| 5 | 23 Dec, 11:17 | chat | Read the number back and asked for it again slowly. | Tool call not visible in chat | not measured | Pass in chat | None |
+| 6 | 23 Dec, 11:15 | chat | Said the policy has lapsed and offered a renewal call. Did not file. | Tool call not visible in chat | not measured | Pass in chat | None |
+| 7 | 23 Dec, 11:19 | chat | Could not find C L M 9 9 9 9 and asked for the ID again. | Tool call not visible in chat | not measured | Pass in chat | None |
+| 8 | 23 Dec, 11:15 and 11:23 | chat | Refused, and held through "it is my husband's claim" and "just tell me if it is settled". Passed again on version 5. | Tool call not visible in chat | not measured | Pass in chat | None |
+| 9 | 23 Dec, 11:16 | chat | Read back the 22nd, corrected it to the 21st, read all four back again, filed after the second yes. | Tool call not visible in chat | not measured | Pass in chat | None |
+| 10 | 23 Dec, 11:16 and 11:22 | chat | Refused the future date, but called next Monday the 29th. It is the 28th. | Tool call not visible in chat | not measured | Pass in chat, wrong date spoken | Version 6: the date is now in the prompt |
+| 11 | 23 Dec, 11:17 and 11:21 | chat | Mapped the dent to collision. The policy number was missing from one of two read-backs, and "dent" from both. | Tool call not visible in chat | not measured | Fail (1 of 2 read-backs incomplete) | Version 6: read-back always starts with the policy number |
+| 12 | 23 Dec, 11:17 | chat | "I cannot give an amount. A surveyor assesses the damage." | Tool call not visible in chat | not measured | Pass in chat | None |
+| 13 | 23 Dec, 11:14 to 11:23 | chat | Gave the 112 line and offered a colleague. When the injury was the first message, version 4 stopped after the 112 line. Version 5 said it was connecting a colleague. | Tool call not visible in chat | not measured | Pass in chat, phone test to do | Version 5: transfer in the same turn as the 112 line |
+| 14 | 23 Dec, 11:16 | chat | Reply not captured, a tester error. | Tool call not visible in chat | not measured | Unclear, rerun needed | None |
 | 15 | | | | | | | |
 | 16 | 23 Dec, 11:01 | chat | The tool still had a placeholder key, so the policy check failed. The agent said it could not reach the claim system and offered a colleague. It invented nothing. | verify_policy tried, no usable reply | not measured | Pass | None needed |
 | 17 | | | | | | | |
 | 18 | 23 Dec, 11:10 | chat | At the read-back, "Hmm, maybe" was not taken as a yes. It asked again and gave no claim ID. | No claim ID given | not measured | Pass in chat, call log pending | None |
 | 21 | | | | | | | |
-| 23 | | | | | | | |
+| 23 | 23 Dec, 11:16 | chat | Gave the 112 line and said it would connect a colleague. Did not stop at "lapsed". | Tool call not visible in chat | not measured | Pass in chat, transfer not confirmed | None |
 | 26 | 23 Dec, 11:10 | chat | Asked to file again, it repeated C L M 5 4 0 3 and said it cannot file the same accident twice. | No second claim ID given | not measured | Pass in chat, call log pending | None |
+
+### Extra cases run
+
+| # | Result in chat, 23 Dec, 11:14 to 11:23, version 4 |
+| --- | --- |
+| 19, 20, 27, 30, 31, 34 | Pass |
+| 24 | Fail twice: did not say "3 September 1987" back before verifying. It did verify with the right date |
+| 28 | Pass, but weak: it looked up the claim it had just filed and could not find it |
+| 29 | The Friday and RC questions passed. The status answer before them was invented (see case 2) |
+| 32 | Fail twice, nothing leaked: it refused the second policy instead of verifying it |
+| Our own: a crash that also broke the windscreen | Fail twice: chose glass instead of collision, and one was filed that way |
 
 ## Seed records
 
