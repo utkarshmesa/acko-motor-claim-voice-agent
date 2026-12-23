@@ -16,7 +16,7 @@ Asha is an AI voice agent for car insurance claim calls: a student project on a 
 
 We wrote the expected result for each case before testing. A pass means the right words, the right lookup and nothing forbidden.
 
-**Result: 16 of 17 cases passed when last run.** On the live version, 21, we reran 16 cases in chat and 15 passed. Case 12 missed: she gave no amount, but didn't say that a surveyor decides it. Case 16, a broken claim system, passed earlier on a test copy. Twelve cases also passed by voice, mostly on earlier versions. The results are in the [rerun](test-logs/version-21-rerun.md) and the [test logs](test-logs/README.md).
+**Result: 17 of 17 cases passed when last run.** On version 21 we reran 16 cases in chat and 15 passed. Case 12 missed: she gave no amount, but didn't say that a surveyor decides it. We changed that one line in version 22, now live, and it passed in chat in English and Hindi. Case 16, a broken claim system, passed earlier on a test copy. Twelve cases also passed by voice, mostly on earlier versions. The results are in the [rerun](test-logs/version-21-rerun.md) and the [test logs](test-logs/README.md).
 
 | How sure we are | What the tests show |
 | --- | --- |
@@ -24,7 +24,7 @@ We wrote the expected result for each case before testing. A pass means the righ
 | **Partly proven** | Fixed after a voice call and passed in chat since: a lapsed policy, an unknown claim, a corrected date, and naming the missing document after a switch to Hindi. In chat only: a broken claim system. For an injury or dispute, she said the right words, but no phone rang |
 | **Not proven** | A handover that rings a real phone. Real callers, real claim records, satisfaction and savings |
 
-**One limit matters most.** The rerun on the live version was typed. A chat can't show pauses, pronunciation or how well speech is recognised. By voice, version 21 has had one test call (case 17, a pass). Cases 6, 7, 9 and 15 showed a fault by voice and have passed only in chat since.
+**One limit matters most.** The rerun was typed, and only cases 1, 3 and 12 were tried again on version 22. A chat can't show pauses, pronunciation or how well speech is recognised. By voice, version 21 has had one test call (case 17, a pass). Cases 6, 7, 9 and 15 showed a fault by voice and have passed only in chat since.
 
 | Measure | Result | Limit |
 | --- | --- | --- |

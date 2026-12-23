@@ -2,7 +2,7 @@
 
 Every test of Asha on 23 December 2026, taken from Bolna's call log: 21 voice calls and call attempts by a person, 214 typed chats by testers up to 13:15, and 8 chats on a copy with a broken key.
 
-**Result: 16 of 17 cases passed when last run.** On the live version of her instructions, 21, 15 of 16 passed in chat: see the [rerun](version-21-rerun.md). The table below links the earlier proof for each case, 12 by voice and 5 in chat, from different versions.
+**Result: 17 of 17 cases passed when last run.** On version 21 of her instructions, 15 of 16 passed in chat, and the miss was fixed in version 22, now live: see the [rerun](version-21-rerun.md). The table below links the earlier proof for each case, 12 by voice and 5 in chat, from different versions.
 
 ## Earlier proof for each case
 

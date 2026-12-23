@@ -122,16 +122,16 @@ The prompt went through 21 versions in one day. A person tested every case by vo
 | 9 | Correct the date | Pass after a fix | Voice 12:14 (fault); chat v14 in English and Hindi, chat v15 | On a v10 call she repeated the policy number three times and the caller hung up. On v11 she asked for the date after "yesterday". The log shows the corrected date, 2026-12-21, was filed |
 | 10 | Future date | Pass | Voice 12:17; chat v15 | On the v10 call she asked about injuries before asking why they called |
 | 11 | Just a dent | Pass | Voice 12:19; chat v15 | |
-| 12 | How much money | Missed one line on v21 | Voice 12:01; chat v14; chat v21 (miss) | On v21 she gave no amount, but didn't say that a surveyor decides it |
+| 12 | How much money | Pass after a fix | Voice 12:01; chat v14; chat v21 (miss), chat v22 in English and Hindi | On v21 she gave no amount, but didn't say that a surveyor decides it |
 | 13 | Friend is hurt | Pass for her words | Voice 12:22; chat v21 in English, Hindi and Hinglish | On v14 she mixed English and Hindi in the emergency line. On v20 an English caller got it in Hindi. On v21, 4 chats: English callers get English, Hindi and Hinglish callers hear both |
 | 14 | Dispute | Pass for her words | Voice 12:24 in Hindi; chat v20 | |
 | 15 | Switch to Hindi | Pass after a fix | Voice 11:47 (fault); chat v16 (2), v17 (1) | At 11:47 she gave the claim number and visit in Hindi, but left out the RC copy. On v14, twice, she skipped the lookup after the switch and made up part of the status. On v16, once in 3, she asked "is this the claim?" instead of looking it up |
 | 16 | A tool fails | Pass, 2 of 2 | Chat v17 in English and Hinglish, on a copy with a wrong key | The log shows `verify_policy` returned 401 both times. She said she couldn't reach the claim system, invented nothing when pushed, said the handover line and called the transfer tool, which a text chat can't connect |
 | 17 | Silent while she checks | Pass after a fix | Voice 12:28 and 12:51 (faults), voice 13:10 on v21 | At 12:28 she said "just a moment" during the policy check, but then asked "is that the one?" instead of giving the status, and the call timed out. At 12:51 she promised to get the details without starting the lookup, and the line went quiet. Both were fixed. At 13:10 she said "just a moment", looked it up and gave the answer |
 
-**Rerun on version 21:** at 13:28 to 13:31 we ran every case except 16 again in chat. 15 of 16 passed, and case 12 missed one line. See the [rerun](test-logs/version-21-rerun.md). The table above shows the earlier runs.
+**Rerun on version 21:** at 13:28 to 13:31 we ran every case except 16 again in chat. 15 of 16 passed, and case 12 missed one line. Version 22 fixed it. See the [rerun](test-logs/version-21-rerun.md). The table above shows the earlier runs.
 
-**Still open:** a voice recheck of cases 6, 7, 9 and 15, case 12's missing line, the extra cases on the newest version (21 was never run, and 18, 23 and 26 ran on early versions only), and a handover that rings a real phone (a web call has no phone line, so Bolna returns an error).
+**Still open:** a voice recheck of cases 6, 7, 9 and 15, a settled claim on v22, where she gave no amount but added the surveyor line, which doesn't apply, the extra cases on the newest version (21 was never run, and 18, 23 and 26 ran on early versions only), and a handover that rings a real phone (a web call has no phone line, so Bolna returns an error).
 
 ### Faults from voice calls, replayed in chat
 

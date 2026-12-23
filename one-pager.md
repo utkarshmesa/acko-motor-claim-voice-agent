@@ -13,7 +13,7 @@ Mesa School, MRS #4 (a course assignment), Section B. Utkarsh Bijraniya, 23 Dece
 | Item | Where |
 | --- | --- |
 | Agent ID | `8ceaf357-342f-4c25-98aa-8891d0f5244b` |
-| Her instructions (the prompt), version 21 | [prompt.md](prompt.md) |
+| Her instructions (the prompt), version 22 | [prompt.md](prompt.md) |
 | The three tools she uses | [tools/](tools/README.md) |
 | Test cases and results | [eval-set.md](eval-set.md) |
 | Full test logs, calls and chats | [test-logs/](test-logs/README.md) |
@@ -24,7 +24,7 @@ Mesa School, MRS #4 (a course assignment), Section B. Utkarsh Bijraniya, 23 Dece
 
 | Measure | Result, 23 December 2026 |
 | --- | --- |
-| Test cases | 16 of 17 passed when last run. On the live version, 21: 15 of 16, in chat. The miss: asked how much money, she gave no amount but didn't say that a surveyor decides it. See the [test logs](test-logs/README.md) |
+| Test cases | 17 of 17 passed when last run. On version 21: 15 of 16, in chat. The miss, an answer about money, was fixed in version 22, now live See the [test logs](test-logs/README.md) |
 | Start of a reply | Median 0.26 s, worst 0.49 s, over 79 turns without a lookup |
 | Answer that needs a lookup | Median 4.3 s, worst 5.2 s, over 20 turns. She says "just a moment" at 0.23 s |
 | Cost of a call | Median $0.070, lowest $0.035, highest $0.222 |

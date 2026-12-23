@@ -1,6 +1,6 @@
-# Rerun on the live version (21)
+# Rerun on version 21, and the fix in version 22
 
-Sixteen of the 17 test cases, run again as typed chats on 23 December 2026, 13:28 to 13:31, on the instructions Asha uses now. **15 passed and one missed.** One chat per case, and a miss wasn't retried. Start at the [test log index](README.md) for the earlier voice calls and chats.
+Sixteen of the 17 test cases, run again as typed chats on 23 December 2026, 13:28 to 13:31, on version 21 of Asha's instructions. **15 passed and one missed.** One chat per case, and a miss wasn't retried. Start at the [test log index](README.md) for the earlier voice calls and chats.
 
 Case 16 (the claim system is down) isn't here, because it needs a copy of the agent with a wrong key. It passed on that copy with version 17's instructions: [transcripts](case-16-broken-key.md).
 
@@ -24,3 +24,16 @@ Case 16 (the claim system is down) isn't here, because it needs a copy of the ag
 | 17 | Silent while she checks | Pass for the lookup and answer | verify_policy 200, get_claim_status 200 | `CLM-5002` | Chat can't show silence. The voice call at 13:10, also on version 21, does | c9a03, 13:31 |
 
 The tools, codes and values come from Bolna's execution logs, where each chat also shows version 21's instructions. A text chat can't connect a handover, so cases 4, 13 and 14 show only that she asked for one. This page is a summary; these 16 transcripts are in Bolna's log, not copied here.
+
+## The fix: version 22, now live
+
+One line of her instructions changed at 13:42, so that the answer about money always says who decides it. Four chats on version 22, at 13:43:
+
+| What we tried | Result | What she said or did |
+| --- | --- | --- |
+| Case 12 in English, pushed twice | Pass | "I'm sorry, I don't have any amount with me right now. A surveyor looks at the damage and decides that. Would you like to speak to a supervisor?" |
+| Case 12 in Hindi | Pass | The same answer in Hindi |
+| Case 1, a new claim | Pass | Read it back, filed after a clear yes, gave the claim number and next step |
+| Case 3, then "how much money did I get" | Status right, one slip | Gave no amount, but added the surveyor line, which doesn't apply to a settled claim |
+
+The other cases were not run again on version 22.

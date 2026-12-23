@@ -14,7 +14,7 @@ Open the [web call page](https://utkarshmesa.github.io/acko-motor-claim-voice-ag
 | Kavita | POL-100102 | 3 September 1987 | Ask "Where is my claim?" |
 | Mohan | POL-100105 | 3 March 1969 | Try to file a claim on a lapsed policy |
 
-**Result:** 16 of 17 test cases passed when last run. On the live version, 21, we reran 16 of them in chat and 15 passed. The miss: asked how much money, she gave no amount but didn't say that a surveyor decides it. Every case and call is in the [test logs](test-logs/README.md).
+**Result:** 17 of 17 test cases passed when last run. We reran 16 of them in chat on version 21 and 15 passed. The miss: asked how much money, she gave no amount but didn't say that a surveyor decides it. We changed that one line in version 22, now live, and it passed in English and Hindi. Every case and call is in the [test logs](test-logs/README.md).
 
 ## Where to look
 
@@ -32,11 +32,12 @@ In reading order:
 | [nine-checks.md](nine-checks.md) | Is this worth building, and what should a pilot measure? |
 | [evidence.md](evidence.md) | Where do the business numbers come from? |
 | [docs/](docs/index.html) | The code of the web call page |
+| [claude-conversation.md](claude-conversation.md) | How was it built? Every message between the student and Claude |
 
 | Detail | Value |
 | --- | --- |
 | Bolna agent ID | `8ceaf357-342f-4c25-98aa-8891d0f5244b` |
-| Recording of one full call | [Listen, 1 min 13 s](https://utkarshmesa.github.io/acko-motor-claim-voice-agent/recordings/claim-status-call-1310.mp3). A claim status call by voice on version 21, the live one. The caller goes quiet at the end, so she checks and then hangs up. [Transcript](test-logs/voice-calls.md#web-call-1310-log-id-16265) |
+| Recording of one full call | [Listen, 1 min 13 s](https://utkarshmesa.github.io/acko-motor-claim-voice-agent/recordings/claim-status-call-1310.mp3). A claim status call by voice on version 21. The caller goes quiet at the end, so she checks and then hangs up. [Transcript](test-logs/voice-calls.md#web-call-1310-log-id-16265) |
 
 **Keys:** the Bolna API key is in the submission sheet only. The tool files here have `<CLASS_KEY>` in place of the class key, the access key the course gives for its mock claim system. The call page holds a Bolna public widget key (it starts with `pk_`), which can only start web calls. It is not the API key.
 
@@ -99,7 +100,7 @@ flowchart LR
 
 | Measure | Value |
 | --- | --- |
-| Test cases passed | 16 of 17 when last run. On version 21, the live one: 15 of 16, in chat ([rerun](test-logs/version-21-rerun.md)). 12 cases also passed by voice, mostly on earlier versions. Details in [eval-set.md](eval-set.md) |
+| Test cases passed | 17 of 17 when last run. On version 21: 15 of 16, in chat, and the miss was fixed in version 22, now live ([rerun](test-logs/version-21-rerun.md)). 12 cases also passed by voice, mostly on earlier versions. Details in [eval-set.md](eval-set.md) |
 | Reply delay, median and worst | 0.26 s and 0.49 s without a lookup (79 turns). With a lookup: "just a moment" at 0.23 s, the answer at 4.3 s and 5.2 s (20 turns). From Bolna's logs, AI request to first voice, so callers wait longer than this |
 | Cost per call | Median $0.070, lowest $0.035, highest $0.222, over 14 voice calls. Charges may not be final |
 
