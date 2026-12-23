@@ -28,7 +28,7 @@ Evidence comes only from the domain pack, the API tests in [eval-set.md](eval-se
 | | 08 ROI worth it? | **Unknown.** Bolna lists $0.04 to $0.06 a minute. Human cost per call and call volume are Unknown (the pack leaves them for research). | **Unknown.** Same as A | **Unknown.** Probably small: a status read is short and could be a text message. |
 | **Boundary** | 06 Failure risk OK? | **Partial.** A wrong date or damage type can be fixed when the surveyor calls. **Not recoverable:** reading another person's claim (a privacy breach), or promising an amount, which could become binding as in the Air Canada case. | **Partial.** Wrong facts are recoverable at the surveyor stage. Promising an amount is the risk. | **Partial.** Leaking another person's claim is the main risk, and the API returns any claim to anyone. |
 | | 07 Judgment protected? | **Yes.** The agent only collects facts and reads statuses. The surveyor decides the amount, and disputes go to a human. Watch for automation bias: the surveyor may trust the AI's description without checking. | **Yes.** Same as A | **Yes.** Reads only |
-| | 09 Owner clear? | **Partial.** The pack names the buyer as the head of customer support. Unknown: who answers transfers after hours, and who acts on "a colleague can call you about renewal". | **Partial.** Same as A | **Partial.** Same as A |
+| | 09 Owner clear? | **Partial.** The pack names the buyer as the head of customer support. Unknown: who answers transfers after hours, and who acts on "our renewal team will call you". | **Partial.** Same as A | **Partial.** Same as A |
 
 ## Verdicts
 
@@ -70,7 +70,7 @@ Use an **AI agent, held inside a fixed workflow**. The LLM handles speech, the s
 | Trap | Where it could bite here | Guard |
 | --- | --- | --- |
 | Activity metrics (Klarna) | Reporting "calls handled" or "% automated" | Measure claims registered correctly on the first call |
-| Errors go straight through (McDonald's) | A wrong date or damage type reaches the surveyor | Read back all four details with a clear yes, and the surveyor confirms |
+| Errors go straight through (McDonald's) | A wrong date or damage type reaches the surveyor | Read back the date, damage type and what happened, with a clear yes, and the surveyor confirms |
 | Behavioural spec becomes binding (Air Canada) | "How much will I get?" | Never-rule, eval cases 12 and 20, and the surveyor decides |
 | Nobody tests the outcome (the ATS filter) | The agent passes chat tests but files wrong facts | A 38-case eval set, and surveyor corrections audited in the pilot |
 | Solving a symptom | Status calls | Pitch status as an add-on, with proactive updates as the real fix |

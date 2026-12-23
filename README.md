@@ -12,9 +12,10 @@ A policy holder calls Acko's claim line after an accident. The agent verifies th
 | --- | --- |
 | Bolna agent ID | `8ceaf357-342f-4c25-98aa-8891d0f5244b` |
 | Web call link | https://utkarshmesa.github.io/acko-motor-claim-voice-agent/ |
-| 60-second recording of one full call | TODO |
+| 60-second recording of one full call | Not added. Use the web call link above to hear her |
 | Pitch deck | https://claude.ai/artifact/Vy4SvZm6bAdo8Q1WeZJMHS |
 | One-pager | [one-pager.md](one-pager.md) |
+| Proof, risks and pilot plan | [proof-risks-pilot.md](proof-risks-pilot.md) |
 | Eval set and test log | [eval-set.md](eval-set.md) |
 | System prompt | [prompt.md](prompt.md), one prompt for English and Hindi |
 | Tool JSON | [tools/](tools/) |
@@ -80,8 +81,8 @@ flowchart LR
 
 | Measure | Value |
 | --- | --- |
-| Eval cases passed | TODO, out of the cases run |
-| Reply delay, median and worst | 0.26 s and 0.49 s without a lookup (79 turns). After a lookup starts: 0.80 s and 1.07 s (21 lookups). From Bolna's logs, AI request to first voice, so callers wait longer than this |
+| Eval cases passed | 16 of 17 when last run, some in chat only. Case 17 (no silence while she checks) is open. Details in [eval-set.md](eval-set.md) |
+| Reply delay, median and worst | 0.26 s and 0.49 s without a lookup (79 turns). With a lookup: "just a moment" at 0.23 s, the answer at 4.3 s and 5.2 s (20 turns). From Bolna's logs, AI request to first voice, so callers wait longer than this |
 | Cost per call | Median $0.070, lowest $0.035, highest $0.222, over 14 voice calls. Charges may not be final |
 
 ## Set-up
@@ -107,4 +108,4 @@ flowchart LR
 - The general exam brief asks for a Telegram or email message. The sandbox has no endpoint for that, and the Acko assignment lists only three tools, so the agent sends none.
 - A web call has no phone line, so the handover can't ring anyone there. Transfer needs a phone call.
 - The greeting no longer says the call is recorded. She says so if asked, and the call page says so. A real launch should add a recording notice before she answers.
-- TODO: add what failed in testing.
+- In testing she made up a claim's status, gave out another customer's claim number, refused "one lakh one hundred one", repeated the policy number three times and went quiet during a lookup. The causes and fixes are in the [one-pager](one-pager.md) and the changelog in [prompt.md](prompt.md).
