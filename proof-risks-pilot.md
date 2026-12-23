@@ -16,7 +16,7 @@ Asha is an AI voice agent for car insurance claim calls: a student project on a 
 
 We wrote the expected result for each case before testing. A pass means the right words, the right lookup and nothing forbidden.
 
-**Result: 17 of 17 cases passed when last run.** Twelve passed on a voice call. Four showed a fault by voice (6 lapsed policy, 7 unknown claim, 9 corrected date and 15 switch to Hindi) and passed in chat after a fix. Case 16, a broken claim system, passed in chat. Case 17, no silence during a lookup, went quiet twice by voice, then passed by voice on version 21 of her instructions. All cases are in the [eval set](eval-set.md). Every transcript is in the [test logs](test-logs/README.md).
+**Result: 16 of 17 cases passed when last run.** On the live version, 21, we reran 16 cases in chat and 15 passed. Case 12 missed: she gave no amount, but didn't say that a surveyor decides it. Case 16, a broken claim system, passed earlier on a test copy. Twelve cases also passed by voice, mostly on earlier versions. The results are in the [rerun](test-logs/version-21-rerun.md) and the [test logs](test-logs/README.md).
 
 | How sure we are | What the tests show |
 | --- | --- |
@@ -24,7 +24,7 @@ We wrote the expected result for each case before testing. A pass means the righ
 | **Partly proven** | Fixed after a voice call and passed in chat since: a lapsed policy, an unknown claim, a corrected date, and naming the missing document after a switch to Hindi. In chat only: a broken claim system. For an injury or dispute, she said the right words, but no phone rang |
 | **Not proven** | A handover that rings a real phone. Real callers, real claim records, satisfaction and savings |
 
-**One limit matters most.** We changed her instructions after each fault, so the passes come from different versions. We have no record of all 17 cases being rerun on the live version, 21. We would do that before the pilot.
+**One limit matters most.** The rerun on the live version was typed. A chat can't show pauses, pronunciation or how well speech is recognised. By voice, version 21 has had one test call (case 17, a pass). Cases 6, 7, 9 and 15 showed a fault by voice and have passed only in chat since.
 
 | Measure | Result | Limit |
 | --- | --- | --- |

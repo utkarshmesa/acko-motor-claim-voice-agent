@@ -1,10 +1,10 @@
 # Test logs
 
-Every test of Asha on 23 December 2026, taken from Bolna's call log: 21 voice calls and call attempts by a person, 214 typed chats by testers, and 8 chats on a copy with a broken key.
+Every test of Asha on 23 December 2026, taken from Bolna's call log: 21 voice calls and call attempts by a person, 214 typed chats by testers up to 13:15, and 8 chats on a copy with a broken key.
 
-**Result: 17 of 17 cases passed when last run**, 12 by voice and 5 in chat. The passes come from different versions of her instructions, and all 17 have not been rerun on the live version, 21.
+**Result: 16 of 17 cases passed when last run.** On the live version of her instructions, 21, 15 of 16 passed in chat: see the [rerun](version-21-rerun.md). The table below links the earlier proof for each case, 12 by voice and 5 in chat, from different versions.
 
-## Proof for each case
+## Earlier proof for each case
 
 | # | Case | Result | Transcripts |
 | --- | --- | --- | --- |
@@ -30,6 +30,7 @@ Every test of Asha on 23 December 2026, taken from Bolna's call log: 21 voice ca
 
 | File | What it holds |
 | --- | --- |
+| [version-21-rerun.md](version-21-rerun.md) | 16 cases run again on the live version, with the results and values sent |
 | [tool-calls.md](tool-calls.md) | The exact values sent to each tool and the replies, for the 23 calls and chats linked above |
 | [voice-calls.md](voice-calls.md) | 21 voice calls and attempts, each with our verdict |
 | [chats-1100-to-1129.md](chats-1100-to-1129.md) | 48 chats |
