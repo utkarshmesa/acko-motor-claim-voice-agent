@@ -1,4 +1,6 @@
-# System prompt (version 21)
+# System prompt: Asha's instructions (version 21)
+
+The block below is the full set of instructions the AI model follows on every call. Asha is a voice agent for car insurance claims, built on Bolna, a platform for AI phone agents. Start at [README.md](README.md) for the overview. Below the block are the Hindi wording and a changelog of every version.
 
 One prompt for both languages. Paste the block into Bolna's canvas with English as the default language. One rule in the prompt tells the agent to say the quoted lines in Hindi on Hindi calls. The table below shows the wording to expect. If a line sounds wrong, mark it for translation in Bolna and paste the wording from the table.
 
@@ -96,7 +98,9 @@ A reference for checking what she says. Since version 21 these sentences are not
 | I'm sorry, I don't have that information with me right now. Would you like to speak to a supervisor? | माफ़ कीजिए, मेरे पास अभी यह जानकारी नहीं है। क्या आप supervisor से बात करना चाहेंगे? |
 | Sorry, I can't reach our claim system just now. Would you like to speak to a supervisor? | माफ़ कीजिए, अभी हमारे claim system से जानकारी नहीं मिल पा रही है। क्या आप supervisor से बात करना चाहेंगे? |
 
-## Changelog
+## Changelog: what changed in each version, and why
+
+v1 is version 1. Case numbers are the tests in [eval-set.md](eval-set.md). The RC copy is the car's registration certificate, and the surveyor inspects the damage. A lakh is 100,000. Hinglish is Hindi and English mixed. "The 112 line" tells the caller to ring 112, India's emergency number.
 
 | Version | Change | Why |
 | --- | --- | --- |

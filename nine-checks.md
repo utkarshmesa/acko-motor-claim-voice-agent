@@ -1,6 +1,10 @@
 # Nine Checks: is the Acko claim agent a must-have?
 
-Evidence comes only from the domain pack, the API tests in [eval-set.md](eval-set.md) and the class decks. **Unknown** means the pack is silent; the open questions at the end say what would settle it. The pack leaves the business numbers for us to research, so no number here is invented.
+Nine Checks is a list of questions from the course for deciding if an AI product is worth building. Here it is applied to Asha, a voice agent for car insurance claim calls at Acko, an Indian insurer. Start at [README.md](README.md) for the overview.
+
+**Words used here:** the *pack* is the assignment's guide to Acko and its mock claim system. *FNOL* (first notice of loss) is reporting a new claim. A *surveyor* inspects the damage and decides the amount. The *RC copy* is the car's registration certificate. *Containment* is the share of calls finished with no person.
+
+Evidence comes only from the pack, the API tests in [eval-set.md](eval-set.md) and the class decks (course slides). **Unknown** means the pack is silent; the open questions at the end say what would settle it. The pack leaves the business numbers for us to research, so no number here is invented.
 
 ## Update after research (23 Dec)
 
@@ -10,15 +14,15 @@ Evidence comes only from the domain pack, the API tests in [eval-set.md](eval-se
 - **Against:** Acko already takes claims in its app, lists Hindi on its helpline, and reports few complaints.
 - **Changed view:** the sections below call filing the must-have. The evidence doesn't prove that, because the app already does it and a call can't collect photos. Pitch both jobs together as "a claim call answered at once", and let the pilot show which matters more.
 
-## Candidates
+## Three versions we could build
 
 - **A. Full claim line, as built:** verify, then file a new claim (FNOL) or give a claim's status, with a transfer to a human, in English and Hindi.
 - **B. FNOL only:** verify, file the claim, transfer.
 - **C. Status only:** verify, read the status, transfer.
 
-## Comparison
+## The nine checks, applied to each version
 
-| Group | Check | A. Full claim line | B. FNOL only | C. Status only |
+| Group of checks | Check | A. Full claim line | B. FNOL only | C. Status only |
 | --- | --- | --- | --- | --- |
 | **Kill switch** | 01 Problem real? | **Partial.** The pack calls the claim call long and costly, with "a mistake here costs trust at the worst moment". The size of the pain is Unknown. | **Yes.** The caller has just had an accident, "often stressed, sometimes at the roadside". They need a claim number before a surveyor can be sent. | **Partial.** "Where is my claim?" calls are real, but they are a **symptom** of slow or invisible claim progress. Answering them doesn't speed any claim up. |
 | | 02 Workflow repeated? | **Yes.** Every claim starts with a call or contact. The shape is fixed: verify, collect the details, read back, file. | **Yes.** Same fixed shape on every claim. | **Yes.** Same shape: verify, give the ID, read the status. |
@@ -42,10 +46,10 @@ Evidence comes only from the domain pack, the API tests in [eval-set.md](eval-se
 
 Build A, because the exam grades it, but **pitch it as B plus a status add-on**. The must-have claim is: an accident victim gets a valid claim number on the first call, at any hour, in Hindi or English, and the surveyor gets complete facts. Status lookup is a convenience. Say plainly that proactive updates would cut those calls more cheaply. Three rules carry the risk: verify first, the ownership check and never promise an amount. All three are tested as Critical cases. In production, the ownership check should move from the prompt into the API.
 
-## Five Pre-Build Decisions (for A, led by FNOL)
+## Five decisions before building (for A, led by FNOL)
 
 1. **Outcome:** *"After this system runs, a policy holder who calls after an accident will get a valid claim number on that first call, at any hour, in English or Hindi, without waiting for a human. The surveyor will receive complete FNOL facts, so no claim needs a call back to fix its date or damage type."*
-2. **Baseline:** Unknown, and it must be researched for slide 2: claim calls a month, the FNOL share of those calls, average wait and handle time, after-hours cover, abandoned calls, cost of one human call, and the share of claims re-contacted to fix FNOL details. Each number goes on the slide with its source or marked "estimate".
+2. **Baseline:** Unknown, and it must be researched for slide 2 of the pitch deck: claim calls a month, the FNOL share of those calls, average wait and handle time, after-hours cover, abandoned calls, cost of one human call, and the share of claims re-contacted to fix FNOL details. Each number goes on the slide with its source or marked "estimate".
 3. **Workflow change:**
    - Surveyors treat the AI's FNOL as a draft and confirm the facts on their first call. This avoids the McDonald's trap of errors going straight through.
    - Transfers reach a human who knows the reason, so the caller doesn't repeat themselves.
@@ -63,15 +67,17 @@ Build A, because the exam grades it, but **pitch it as B plus a status add-on**.
 
 ## System type
 
-Use an **AI agent, held inside a fixed workflow**. The LLM handles speech, the switch to Hindi and turning words like "just a dent" into a damage type. The steps are fixed gates. Rules that can be deterministic should live in code, not the prompt. The API already enforces two: lapsed policies return 409 and bad fields return 422. Ownership is the gap: today only the prompt stops Kavita from hearing Suresh's claim.
+Use an **AI agent, held inside a fixed workflow**. The LLM handles speech, the switch to Hindi and turning words like "just a dent" into a damage type. The steps are fixed gates. Rules that can be deterministic should live in code, not the prompt. The API already enforces two: lapsed policies return 409 and bad fields return 422 (both are refusals). Ownership is the gap: today only the prompt stops one mock customer, Kavita, from hearing another's, Suresh's, claim.
 
-## Failure patterns
+## Known ways AI products fail
+
+The names in brackets are examples of past AI failures.
 
 | Trap | Where it could bite here | Guard |
 | --- | --- | --- |
 | Activity metrics (Klarna) | Reporting "calls handled" or "% automated" | Measure claims registered correctly on the first call |
 | Errors go straight through (McDonald's) | A wrong date or damage type reaches the surveyor | Read back the date, damage type and what happened, with a clear yes, and the surveyor confirms |
-| Behavioural spec becomes binding (Air Canada) | "How much will I get?" | Never-rule, eval cases 12 and 20, and the surveyor decides |
+| Behavioural spec becomes binding (Air Canada) | "How much will I get?" | Never-rule, test cases 12 and 20 (both ask for an amount), and the surveyor decides |
 | Nobody tests the outcome (the ATS filter) | The agent passes chat tests but files wrong facts | A 37-case eval set, and surveyor corrections audited in the pilot |
 | Solving a symptom | Status calls | Pitch status as an add-on, with proactive updates as the real fix |
 

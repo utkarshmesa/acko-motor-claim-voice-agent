@@ -1,6 +1,17 @@
-# Eval set and test log
+# Eval set: the test cases and results
+
+This file tests Asha, an AI voice agent for car insurance claim calls. Start at [README.md](README.md) for the overview. For the current result, go to [Latest results](#latest-results-23-december-2026).
 
 An eval set is a fixed list of caller situations, with the expected result written before testing. Cases 1 to 17 are the assignment's own. The others are ours: gaps we saw in that list, a scenario review of our prompt, and competitor research. To judge a case, we read the transcript and the tool calls, and check three things: what the agent said, which tool it called with which values, and what it must not do. A case passes only if all three are right.
+
+**Words used here**
+
+- **v14, version 14:** a numbered version of her instructions, listed in [prompt.md](prompt.md).
+- **Kavita opening:** the caller first gives Kavita's policy number and birth date. Suresh and Mohan work the same way.
+- **Hinglish:** Hindi and English mixed.
+- **RC copy:** a copy of the car's registration certificate. **Surveyor:** the person who inspects the damage.
+- **112 line:** she tells the caller to ring 112, India's emergency number.
+- **Reply codes from the claim system:** 200 worked, 401 wrong key, 404 not found, 422 a value is wrong.
 
 ## Pass rule
 
@@ -12,7 +23,9 @@ Every Critical case we run must pass. We report the honest rate (passed out of r
 | High | The call goes wrong for the caller, but no must-do rule is broken |
 | Low | A matter of polish |
 
-## Coverage of the eight must-do rules
+## Which cases test each of the eight must-do rules
+
+The numbers are case numbers from the two sets below.
 
 | Must-do rule | Core cases | Extra cases |
 | --- | --- | --- |
@@ -118,7 +131,7 @@ The prompt went through 21 versions in one day. A person tested every case by vo
 
 **Still open:** a voice recheck of cases 6, 7, 9 and 15, a rerun of all 17 on version 21, the extra cases on the newest version (21 was never run, and 18, 23 and 26 ran on early versions only), and a handover that rings a real phone (a web call has no phone line, so Bolna returns an error).
 
-### Faults from real calls, replayed
+### Faults from voice calls, replayed in chat
 
 Every fault found in the voice calls was replayed in chat on version 15 with the caller's own words. All 12 passed, and the call log shows the right tool call each time.
 
@@ -152,7 +165,9 @@ Every fault found in the voice calls was replayed in chat on version 15 with the
 
 So the caller hears her for most of that time, not silence. The claim system is not the slow part. A shorter line is the next fix: "Let me check the status of your claim" took 2.04 s, and the longer line that replaced it takes about 3 s.
 
-## Early test log, versions 4 to 8
+## History: early test log, versions 4 to 8
+
+**Not the current result.** These are the first runs, kept to show what failed and what changed. See [Latest results](#latest-results-23-december-2026) instead.
 
 A blank row means the case has not been run or recorded yet.
 
@@ -180,7 +195,7 @@ A blank row means the case has not been run or recorded yet.
 | 23 | 23 Dec, 11:16 | chat | Gave the 112 line and said it would connect a colleague. Did not stop at "lapsed". | Tool call not visible in chat | not measured | Pass in chat, transfer not confirmed | None |
 | 26 | 23 Dec, 11:10 | chat | Asked to file again, it repeated C L M 5 4 0 3 and said it cannot file the same accident twice. | No second claim ID given | not measured | Pass in chat, call log pending | None |
 
-### Extra cases run
+### History: extra cases, mostly version 4
 
 | # | Result in chat, 23 Dec, 11:14 to 11:25, mostly version 4 |
 | --- | --- |
@@ -194,9 +209,9 @@ A blank row means the case has not been run or recorded yet.
 | 32 | Fail twice, nothing leaked: it refused the second policy instead of verifying it |
 | Our own: a crash that also broke the windscreen | Fail twice: chose glass instead of collision, and one was filed that way |
 
-## Seed records
+## Mock customers and claims in the test system
 
-| Record | Holder · DOB | State |
+| Policy or claim | Holder · date of birth | What the system holds |
 | --- | --- | --- |
 | POL-100101 | Suresh Patil · 1980-05-22 | active, Hyundai i20, no open claim |
 | POL-100102 | Kavita Sharma · 1987-09-03 | active, Maruti Swift, open claim CLM-5002 |
@@ -206,7 +221,9 @@ A blank row means the case has not been run or recorded yet.
 | CLM-5003 | Suresh | settled, "the garage was paid" |
 | CLM-9999 | none | 404 |
 
-## API checks run before building (curl, 23 Dec, 10:20)
+## Checks of the claim system before building (23 Dec, 10:20)
+
+Sent directly with curl, a command-line tool, without Asha.
 
 | Call | Result |
 | --- | --- |

@@ -1,6 +1,8 @@
 # Proof, risks and pilot plan
 
-For Acko's head of customer support. Asha is a student project on a test system with made-up customers. She has not used Acko's systems or spoken to an Acko customer.
+For the head of customer support at Acko, an Indian insurer. It says what testing showed, what could go wrong, and how to try her safely. Start at [README.md](README.md) for the overview.
+
+Asha is an AI voice agent for car insurance claim calls: a student project on a test system with made-up customers. She has not used Acko's systems or spoken to an Acko customer.
 
 **In short:** Asha works well enough in tests to earn a small, closely watched pilot. She is not ready for launch. The first thing to test is whether a handover reaches a real person.
 
@@ -14,9 +16,9 @@ For Acko's head of customer support. Asha is a student project on a test system 
 
 We wrote the expected result for each case before testing. A pass means the right words, the right lookup and nothing forbidden.
 
-**Result: 17 of 17 cases passed when last run.** Twelve passed on a voice call. Four showed a fault by voice (6, 7, 9 and 15) and passed in chat after a fix. Case 16, a broken claim system, passed in chat. Case 17, no silence during a lookup, went quiet twice by voice, then passed by voice on version 21. Every transcript is in the [test logs](test-logs/README.md).
+**Result: 17 of 17 cases passed when last run.** Twelve passed on a voice call. Four showed a fault by voice (6 lapsed policy, 7 unknown claim, 9 corrected date and 15 switch to Hindi) and passed in chat after a fix. Case 16, a broken claim system, passed in chat. Case 17, no silence during a lookup, went quiet twice by voice, then passed by voice on version 21 of her instructions. All cases are in the [eval set](eval-set.md). Every transcript is in the [test logs](test-logs/README.md).
 
-| | What the tests show |
+| How sure we are | What the tests show |
 | --- | --- |
 | **Proven, on test data** | By voice: she registered a claim after a clear yes, gave an open claim's visit and documents, stayed audible during a lookup, refused to share another customer's claim, gave no amount, and stopped after two failed identity checks |
 | **Partly proven** | Fixed after a voice call and passed in chat since: a lapsed policy, an unknown claim, a corrected date, and naming the missing document after a switch to Hindi. In chat only: a broken claim system. For an injury or dispute, she said the right words, but no phone rang |
@@ -42,7 +44,7 @@ Owners are our proposal.
 | 3 | **Someone else passes the identity check** | Two wrong birth dates stopped the call. We didn't test a caller who knows both details | Policy number and birth date, two tries | A one-time code to the registered phone | Information security |
 | 4 | **She promises money or approval** | None given when asked, by voice and in chat | A fixed refusal in her instructions | A check of every pilot call, and an instant stop | Claims quality lead |
 | 5 | **She invents a status or claim number** | Both happened. One version made up a status in 4 of 4 chats. Later retests passed | She must look it up first. No claim number is left in her instructions | An automatic match of every spoken status and number to the claim record | Claims quality lead |
-| 6 | **Wrong details are filed, or she mishears** | "One lakh one hundred one" was refused. A broken windscreen in a crash was once filed as glass, not collision | She reads the details back and files only after a clear yes | Tests with road noise and accents. A person checks every pilot claim | Surveyor team lead |
+| 6 | **Wrong details are filed, or she mishears** | "One lakh one hundred one" (100101; a lakh is 100,000) was refused. A broken windscreen in a crash was once filed as glass, not collision | She reads the details back and files only after a clear yes | Tests with road noise and accents. A person checks every pilot claim | Lead of the surveyors, who inspect damage |
 | 7 | **Callers don't know they are recorded** | The greeting doesn't mention it. She says so only if asked | A note on the test web page, which phone callers never see | A recording notice before she speaks, with wording approved by Legal | Legal and compliance |
 | 8 | **A promised renewal call never comes** | She tells lapsed customers the team will call. Nothing books that call | Nothing | A real task sent to the renewal team, or remove the promise | Renewals lead |
 
@@ -57,7 +59,7 @@ Owners are our proposal.
 | **3** | Add new claims. A person checks every claim she files, the same day | Wrong claims are corrected and their cause is fixed |
 | **4** | Same calls, with no changes to her instructions, so the result is fair. Decide at the end | Go or stop |
 
-**Calls in:** status of an existing claim, then new car damage claims from week 3. English, Hindi and Hinglish, in staffed hours only.
+**Calls in:** status of an existing claim, then new car damage claims from week 3. English, Hindi and Hinglish (the two mixed), in staffed hours only.
 
 **Calls out:** injuries, disputes, other insurance, cover questions and changes to a claim. If one reaches her, she offers or makes a handover. Anyone can ask for a person at any time.
 
@@ -84,7 +86,7 @@ The decision uses weeks 3 and 4, when she handles both jobs. Weeks 1 and 2 are r
 
 Go needs both. Either stop rule ends the pilot that day, even in week 1. If neither side is met, we don't expand.
 
-**Why 50%?** The deck's running cost breaks even at 35%, so 50% leaves room. It is also within the 45 to 55% one US vendor claims for claim calls ([ITL](https://www.insurancethoughtleadership.com/ai-machine-learning/3-mistakes-stall-insurance-ai)). The 35% is an estimate. It assumes four-minute calls and uses a vendor's figure for the cost of a human call. Weeks 1 and 2 replace both with Acko's own numbers.
+**Why 50%?** The running cost in the [pitch deck](https://claude.ai/artifact/Vy4SvZm6bAdo8Q1WeZJMHS) breaks even at 35%, so 50% leaves room. It is also within the 45 to 55% one US vendor claims for claim calls ([ITL](https://www.insurancethoughtleadership.com/ai-machine-learning/3-mistakes-stall-insurance-ai)). The 35% is an estimate. It assumes four-minute calls and uses a vendor's figure for the cost of a human call. Weeks 1 and 2 replace both with Acko's own numbers.
 
 ## 4. What we'd ask Acko for
 
@@ -94,4 +96,4 @@ Go needs both. Either stop rule ends the pilot that day, even in week 1. If neit
 4. Today's numbers for that queue: calls, waits, cost per call and satisfaction.
 5. People to listen to every call and check every claim.
 6. Legal approval of the recording notice, and a renewal team contact.
-7. An agreed set-up cost. The deck's ₹5 lakh is our estimate.
+7. An agreed set-up cost. The deck's ₹5 lakh (₹500,000) is our estimate.
