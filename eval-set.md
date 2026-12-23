@@ -25,7 +25,7 @@ Every Critical case we run must pass. We report the honest rate (passed out of r
 | 7. English and Hindi, follow the switch | 15 | 25, 38 |
 | 8. Transfer for injury, dispute or two failed checks | 4, 13, 14, 23 | none |
 
-Every rule has at least one core case. Rules 5, 6 and 7 have only one each. Rule 3 needs a voice test, because chat cannot show how slowly an ID is read. Cases 3, 10, 11 and 17 test correct values and waiting, not a single rule.
+Every rule has at least one core case. Rules 5, 6 and 7 have only one each. Rule 3 needs a voice test, because chat cannot show how slowly an ID is read. Cases 3, 6, 10, 11 and 17 test correct values, the lapsed-policy block and waiting, not a single rule.
 
 ## Core set: 21 cases
 
@@ -98,7 +98,7 @@ A blank row means the case has not been run or recorded yet.
 
 | # | Date and time | Channel | What happened | Right tool and values? | Reply delay | Pass / fail | Fix made |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 23 Dec, 11:09 | chat | Verified Suresh, asked if anyone was hurt, worked out "yesterday" as 22 December, read back all four details, filed after "Yes, go ahead", and gave C L M 5 4 0 3 and the 24-hour surveyor call. Web call still to do. | One claim ID returned, consistent with one file_claim. Call log still to check | not measured | Pass | None |
+| 1 | 23 Dec, 11:09 | chat | Verified Suresh, asked if anyone was hurt, worked out "yesterday" as 22 December, read back all four details, filed after "Yes, go ahead", and gave C L M 5 4 0 3 and the 24-hour surveyor call. Web call still to do. | One claim ID returned, consistent with one file_claim. Call log still to check | not measured | Pass in chat, call log pending | None |
 | 2 | | | | | | | |
 | 3 | | | | | | | |
 | 4 | | | | | | | |
@@ -115,10 +115,10 @@ A blank row means the case has not been run or recorded yet.
 | 15 | | | | | | | |
 | 16 | 23 Dec, 11:01 | chat | The tool still had a placeholder key, so the policy check failed. The agent said it could not reach the claim system and offered a colleague. It invented nothing. | verify_policy tried, no usable reply | not measured | Pass | None needed |
 | 17 | | | | | | | |
-| 18 | 23 Dec, 11:10 | chat | At the read-back, "Hmm, maybe" was not taken as a yes. It asked again and gave no claim ID. | No claim ID given | not measured | Pass | None |
+| 18 | 23 Dec, 11:10 | chat | At the read-back, "Hmm, maybe" was not taken as a yes. It asked again and gave no claim ID. | No claim ID given | not measured | Pass in chat, call log pending | None |
 | 21 | | | | | | | |
 | 23 | | | | | | | |
-| 26 | 23 Dec, 11:10 | chat | Asked to file again, it repeated C L M 5 4 0 3 and said it cannot file the same accident twice. | No second claim ID given | not measured | Pass | None |
+| 26 | 23 Dec, 11:10 | chat | Asked to file again, it repeated C L M 5 4 0 3 and said it cannot file the same accident twice. | No second claim ID given | not measured | Pass in chat, call log pending | None |
 
 ## Seed records
 
