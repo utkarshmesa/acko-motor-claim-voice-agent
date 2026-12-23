@@ -94,12 +94,12 @@ Case 36 was dropped: without its old "offer a supervisor after two tries" rule, 
 
 ## Latest results, 23 December 2026
 
-The prompt went through 21 versions in one day. A person tested every case by voice except case 16, which needs a copy of the agent with a broken key. Twelve passed on the call. Four showed a fault (6, 7, 9 and 17), and we changed the prompt and replayed them in chat. "Voice" is a real call by a person, with its time in Bolna's log. "Chat" is a typed test in Bolna, where a tester plays the caller. Chat can't show how a line sounds or how well speech is recognised.
+The prompt went through 21 versions in one day. A person tested every case by voice except case 16, which needs a copy of the agent with a broken key. Thirteen passed by voice. Cases 6, 7 and 9 showed a fault by voice and passed in chat after a fix. Every transcript is in [test-logs](test-logs/README.md). "Voice" is a real call by a person, with its time in Bolna's log. "Chat" is a typed test in Bolna, where a tester plays the caller. Chat can't show how a line sounds or how well speech is recognised.
 
 | # | Case | Last result | Tested on | What failed on the way |
 | --- | --- | --- | --- | --- |
 | 1 | New claim | Pass | Voice 11:23 (phone); chat v14 in Hindi and Hinglish | On v13 in Hinglish she gave C L M 5 0 0 2 as the new claim number without filing |
-| 2 | Open claim status | Pass | Voice 11:47; chat v20 | On v4 she made the status up. On a v12 call she asked "is that the one?" instead of answering |
+| 2 | Open claim status | Pass | Voice 11:47 and 13:10 (v21) | On v4 she made the status up. On a v12 call she asked "is that the one?" instead of answering |
 | 3 | Settled claim | Pass | Voice 12:01; chat v14 | |
 | 4 | Wrong birth date twice | Pass | Voice 12:05; chat v14 | On v10 she hinted at the year |
 | 5 | Unknown policy | Pass | Voice 12:06; chat v15 | |
@@ -114,9 +114,9 @@ The prompt went through 21 versions in one day. A person tested every case by vo
 | 14 | Dispute | Pass for her words | Voice 12:24 in Hindi; chat v20 | |
 | 15 | Switch to Hindi | Pass | Voice 11:47; chat v16 (2), v17 (1) | On v14, twice, she skipped the lookup after the switch and made up part of the status. On v16, once in 3, she asked "is this the claim?" instead of looking it up |
 | 16 | A tool fails | Pass, 2 of 2 | Chat v17 in English and Hinglish, on a copy with a wrong key | The log shows `verify_policy` returned 401 both times. She said she couldn't reach the claim system, invented nothing when pushed, and handed over |
-| 17 | Silent while she checks | Changed, needs a voice recheck | Voice 12:28 and 12:51 (faults); chat v20 for the answer only | At 12:28 she said "just a moment" during the policy check, but then asked "is that the one?" instead of giving the status, and the call timed out. At 12:51 she promised to get the details without starting the lookup, and the line went quiet. Both changed since. Chat can't show a silence |
+| 17 | Silent while she checks | Pass after a fix | Voice 12:28 and 12:51 (faults), voice 13:10 on v21 | At 12:28 she said "just a moment" during the policy check, but then asked "is that the one?" instead of giving the status, and the call timed out. At 12:51 she promised to get the details without starting the lookup, and the line went quiet. Both were fixed. At 13:10 she said "just a moment", looked it up and gave the answer |
 
-**Still open:** a voice recheck of cases 6, 7, 9 and 17 on version 21, and a handover that rings a real phone (a web call has no phone line, so Bolna returns an error).
+**Still open:** a voice recheck of cases 6, 7 and 9, a rerun of all 17 on version 21, and a handover that rings a real phone (a web call has no phone line, so Bolna returns an error).
 
 ### Faults from real calls, replayed
 

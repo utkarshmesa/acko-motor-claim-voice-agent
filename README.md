@@ -16,7 +16,8 @@ A policy holder calls Acko's claim line after an accident. The agent verifies th
 | Pitch deck | https://claude.ai/artifact/Vy4SvZm6bAdo8Q1WeZJMHS |
 | One-pager | [one-pager.md](one-pager.md) |
 | Proof, risks and pilot plan | [proof-risks-pilot.md](proof-risks-pilot.md) |
-| Eval set and test log | [eval-set.md](eval-set.md) |
+| Eval set and results | [eval-set.md](eval-set.md) |
+| Full test logs, calls and chats | [test-logs/](test-logs/README.md) |
 | System prompt | [prompt.md](prompt.md), one prompt for English and Hindi |
 | Tool JSON | [tools/](tools/) |
 
@@ -81,7 +82,7 @@ flowchart LR
 
 | Measure | Value |
 | --- | --- |
-| Eval cases passed | 16 of 17 when last run: 12 by voice, 4 in chat. Case 17 (no silence while she checks) showed a fault by voice. It has been changed and needs a voice recheck. Details in [eval-set.md](eval-set.md) |
+| Eval cases passed | 17 of 17 when last run: 13 by voice, 4 in chat. The passes come from different versions. Details in [eval-set.md](eval-set.md) |
 | Reply delay, median and worst | 0.26 s and 0.49 s without a lookup (79 turns). With a lookup: "just a moment" at 0.23 s, the answer at 4.3 s and 5.2 s (20 turns). From Bolna's logs, AI request to first voice, so callers wait longer than this |
 | Cost per call | Median $0.070, lowest $0.035, highest $0.222, over 14 voice calls. Charges may not be final |
 

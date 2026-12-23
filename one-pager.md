@@ -11,7 +11,8 @@ Mesa School, MRS #4, Section B. Utkarsh Bijraniya, 23 December 2026. A student p
 | Agent ID | `8ceaf357-342f-4c25-98aa-8891d0f5244b` |
 | Prompt, version 21 | [prompt.md](prompt.md) |
 | Tool JSON | [tools/](tools/) |
-| Eval set and test log | [eval-set.md](eval-set.md) |
+| Eval set and results | [eval-set.md](eval-set.md) |
+| Full test logs, calls and chats | [test-logs/](test-logs/README.md) |
 | Proof, risks and pilot plan | [proof-risks-pilot.md](proof-risks-pilot.md) |
 | Pitch deck | https://claude.ai/artifact/Vy4SvZm6bAdo8Q1WeZJMHS |
 
@@ -19,7 +20,7 @@ Mesa School, MRS #4, Section B. Utkarsh Bijraniya, 23 December 2026. A student p
 
 | Measure | Result, 23 December 2026 |
 | --- | --- |
-| Cases | 16 of 17 passed when last run: 12 by voice, 4 in chat. Case 17 (no silence while she checks) showed a fault by voice. It has been changed and needs a voice recheck. See the [test log](eval-set.md) |
+| Cases | 17 of 17 passed when last run: 13 by voice, 4 in chat. The passes come from different versions. See the [test logs](test-logs/README.md) |
 | Start of a reply | Median 0.26 s, worst 0.49 s, over 79 turns without a lookup |
 | Answer that needs a lookup | Median 4.3 s, worst 5.2 s, over 20 turns. She says "just a moment" at 0.23 s |
 | Cost of a call | Median $0.070, lowest $0.035, highest $0.222 |
