@@ -86,7 +86,7 @@ Pass bar: every Critical case we run passes. Report the honest rate, for example
 | 13 | | | | | | | |
 | 14 | | | | | | | |
 | 15 | | | | | | | |
-| 16 | | | | | | | |
+| 16 | 23 Dec, 11:01 | chat | The tool still had a placeholder key, so the policy check failed. The agent said it could not reach the claim system and offered a colleague. It invented nothing. | verify_policy tried, no usable reply | not measured | Pass | None needed |
 | 17 | | | | | | | |
 | 18 | | | | | | | |
 | 19 | | | | | | | |
