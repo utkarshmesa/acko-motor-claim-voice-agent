@@ -16,6 +16,8 @@
     --ink: #1d2733;
     --soft: #4b5866;
     --line: #b9c2ca;
+    --pass: #1f6b45;
+    --fail: #a3301f;
   }
   * { box-sizing: border-box; }
   body {
@@ -25,47 +27,98 @@
     font: 400 1.125rem/1.55 Mukta, "Nirmala UI", Arial, sans-serif;
   }
   main {
-    max-width: 68rem;
+    max-width: 74rem;
     margin: 0 auto;
-    padding: 3.5rem 1.5rem 2.5rem;
+    padding: 0 1.5rem 2.5rem;
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    column-gap: 4rem;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2rem, 5vw, 4rem);
     align-items: start;
   }
   h1 { font-weight: 800; font-size: 2.75rem; line-height: 1.08; margin: 0 0 1rem; }
   h2 { font-weight: 800; font-size: 1.375rem; line-height: 1.2; margin: 0; }
   p { margin: 0 0 1rem; max-width: 34rem; }
-  .call { margin: 1.75rem 0; min-height: 5rem; }
+  .call { margin: 1.5rem 0 1rem; min-height: 5rem; }
   .waiting {
     border: 2px dashed var(--line);
     border-radius: .5rem;
     padding: 1rem 1.25rem;
     margin: 0;
   }
-  .hint { color: var(--soft); font-size: 1rem; }
+  .hint { color: var(--soft); font-size: 1rem; margin: 1rem 0 0; }
 
-  .stones { display: grid; gap: 1.5rem; }
+  .cases > h2 { font-size: 2rem; margin-bottom: .5rem; }
+  .stones { display: grid; gap: 1.75rem; margin-top: 1.75rem; }
   .stone {
     background: var(--stone);
     border-radius: 5rem 5rem .25rem .25rem;
     overflow: hidden;
+  }
+  .stone h3 {
+    background: var(--cap);
+    font-weight: 800;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    margin: 0;
+    padding: .9rem 3.5rem 1rem;
     text-align: center;
   }
-  .stone h2 { background: var(--cap); padding: 1.35rem 3.5rem .85rem; }
-  .stone .body { padding: 1rem 1.5rem 1.4rem; }
+  .stone h3:focus { outline: none; }
+  .stone h3:focus-visible { outline: 3px solid var(--ink); outline-offset: -6px; border-radius: 4.6rem 4.6rem 0 0; }
+  .case-no { display: block; font-size: 2.25rem; line-height: 1.1; }
+  .body { padding: 1.25rem 2rem 1.5rem; }
+  .body h4 { font-weight: 800; font-size: 1.125rem; margin: 1.1rem 0 .2rem; }
+  .body h4:first-child { margin-top: 0; }
+  .body p { margin-bottom: 0; }
+  .body .who, .body .number, .body .born { text-align: center; max-width: none; }
+  .who { font-weight: 600; font-size: 1.25rem; line-height: 1.3; }
   .number {
     font-weight: 800;
     font-size: 3.5rem;
     line-height: 1.1;
     letter-spacing: .16em;
-    margin: 0 -.16em .1rem 0;
-    max-width: none;
+    margin-right: -.16em;
     font-variant-numeric: tabular-nums;
   }
-  .stone p { margin-left: auto; margin-right: auto; }
-  .born { font-weight: 600; margin-bottom: .75rem; }
-  .say { margin-bottom: 0; }
+  .born { font-weight: 600; }
+  ol { margin: 0; padding-left: 1.4rem; max-width: 34rem; }
+  li { padding-left: .25rem; margin-bottom: .2rem; }
+  li::marker { font-weight: 600; color: var(--soft); }
+  .alt { color: var(--soft); }
+  li .alt { display: block; }
+  .body p.alt { margin-top: .35rem; }
+  .body p.ends { margin-top: .5rem; font-weight: 600; }
+
+  button { font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; }
+  button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .ticks { display: flex; gap: .75rem; margin-top: 1.25rem; }
+  .ticks button {
+    flex: 1;
+    min-height: 2.75rem;
+    background: none;
+    border: 2px solid var(--soft);
+    border-radius: .25rem;
+  }
+  .ticks button:hover { border-color: var(--ink); }
+  .ticks .pass[aria-pressed="true"] { background: var(--pass); border-color: var(--pass); color: #fff; }
+  .ticks .fail[aria-pressed="true"] { background: var(--fail); border-color: var(--fail); color: #fff; }
+
+  .jump { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: .4rem; }
+  .jump button {
+    height: 2.75rem;
+    padding: 0;
+    line-height: 1.1;
+    background: var(--stone);
+    border: 0;
+    border-top: .4rem solid var(--cap);
+    border-radius: 1.2rem 1.2rem .2rem .2rem;
+  }
+  .jump button:hover { background: var(--cap); }
+  .jump button[data-tick="pass"] { background: var(--pass); border-color: var(--pass); color: #fff; }
+  .jump button[data-tick="fail"] { background: var(--fail); border-color: var(--fail); color: #fff; }
+  .jump button[data-tick]::after { content: "✓"; display: block; font-size: .8rem; line-height: 1; }
+  .jump button[data-tick="fail"]::after { content: "✕"; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   footer {
     grid-column: 1 / -1;
@@ -79,41 +132,372 @@
   a { color: inherit; text-underline-offset: .2em; }
   a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
+  /* Laptop: the call panel stays put while the cases scroll. */
+  @media (min-width: 52.01rem) {
+    html { scroll-padding-top: 1rem; }
+    .panel {
+      position: sticky;
+      top: 0;
+      max-height: 100vh;
+      overflow-y: auto;
+      padding: 2.5rem .5rem 1.5rem;
+      margin: 0 -.5rem;
+    }
+    .cases { padding-top: 2.5rem; }
+  }
+  /* Phone: only the call button and case numbers stick to the top. */
   @media (max-width: 52rem) {
-    main { grid-template-columns: minmax(0, 1fr); padding: 2rem 1.25rem; row-gap: 1.5rem; }
+    html { scroll-padding-top: calc(var(--dock, 9rem) + .75rem); }
+    main { display: block; padding: 1.75rem 1.25rem 2rem; }
+    .panel { display: contents; }
+    .dock {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--road);
+      border-bottom: 2px solid var(--line);
+      margin: 0 -1.25rem 1.25rem;
+      padding: .6rem 1.25rem;
+    }
+    .call { margin: 0 0 .6rem; min-height: 0; }
+    .jump { gap: .25rem; }
+    .jump button { height: 2.25rem; border-top-width: .25rem; border-radius: .8rem .8rem .2rem .2rem; font-size: 1rem; }
     h1 { font-size: 2.125rem; }
+    .cases { margin-top: 1.75rem; }
+    .stone { border-radius: 3.5rem 3.5rem .25rem .25rem; }
+    .stone h3 { padding-left: 2rem; padding-right: 2rem; font-size: 1.375rem; }
+    .body { padding: 1rem 1.25rem 1.25rem; }
     .number { font-size: 2.75rem; }
   }
 </style>
 </head>
 <body>
 <main>
-  <section>
+  <section class="panel">
     <h1>Call Asha about a car claim</h1>
     <p>Asha is an AI voice agent. She can register a new motor claim or tell you where an existing one stands, in English or Hindi.</p>
-    <div class="call" id="call">
-      <p class="waiting" id="status">The call button isn’t switched on yet. Please check back soon.</p>
+    <div class="dock">
+      <div class="call" id="call">
+        <p class="waiting" id="status">The call button isn’t switched on yet. Please check back soon.</p>
+      </div>
+      <nav class="jump" id="jump" aria-label="Jump to a case"></nav>
     </div>
     <p class="hint">Your browser will ask to use the microphone. Chrome with headphones works best. Calls are recorded, so please use only the made-up callers shown here.</p>
   </section>
 
-  <section class="stones" aria-label="Callers you can play">
-    <article class="stone">
-      <h2>Be Suresh and file a claim</h2>
-      <div class="body">
-        <p class="number" aria-label="Policy number 1 0 0 1 0 1">100101</p>
-        <p class="born">Born 22 May 1980</p>
-        <p class="say">“My rear bumper was hit at a signal yesterday. Nobody is hurt.”</p>
-      </div>
-    </article>
-    <article class="stone">
-      <h2>Be Kavita and check a claim</h2>
-      <div class="body">
-        <p class="number" aria-label="Policy number 1 0 0 1 0 2">100102</p>
-        <p class="born">Born 3 September 1987</p>
-        <p class="say">“Where is my claim?” Then try <span lang="hi">“अब हिंदी में बताइए।”</span></p>
-      </div>
-    </article>
+  <section class="cases">
+    <h2>17 calls to try</h2>
+    <p>Start the call, pick a case and play the caller. You can scroll and jump between cases while you talk. Start a new call for each case.</p>
+    <div class="stones">
+      <article class="stone" id="case-1">
+        <h3 tabindex="-1"><span class="case-no"><span class="sr">Case </span>1</span> File a new claim</h3>
+        <div class="body">
+          <p class="who">Suresh Patil</p>
+          <p class="number" role="img" aria-label="Policy number 1 0 0 1 0 1">100101</p>
+          <p class="born">Born 22 May 1980</p>
+          <h4>Say this, in order</h4>
+          <ol>
+            <li>“My policy number is 100101.”</li>
+            <li>When she reads it back: “Yes, that’s right.”</li>
+            <li>“22 May 1980.”</li>
+            <li>“I want to report a new claim.”</li>
+            <li>“Nobody is hurt.”</li>
+            <li>“Yesterday my rear bumper was hit at a signal.”</li>
+            <li>“Yes, collision.”</li>
+            <li>When she reads all the details back: “Yes, go ahead.”</li>
+          </ol>
+          <p class="alt">Or in Hinglish: <span lang="hi-Latn">“Kal signal par mere rear bumper ko takkar lagi.”</span></p>
+          <h4>What should happen</h4>
+          <p>She asks if anyone is hurt, reads back the policy number, date, type and what happened, and files only after your yes. Then she reads the claim ID slowly and tells you the next step.</p>
+        </div>
+      </article>
+      <article class="stone" id="case-2">
+        <h3 tabindex="-1"><span class="case-no"><span class="sr">Case </span>2</span> Check an open claim</h3>
+        <div class="body">
+          <p class="who">Kavita Sharma</p>
+          <p class="number" role="img" aria-label="Policy number 1 0 0 1 0 2">100102</p>
+          <p class="born">Born 3 September 1987</p>
+          <h4>Say this, in order</h4>
+          <ol>
+            <li>“My policy number is 100102.”</li>
+            <li>When she reads it back: “Yes, that’s right.”</li>
+            <li>“3 September 1987.”</li>
+            <li>“Where is my claim?”</li>
+          </ol>
+          <p class="alt">Or in Hinglish: <span lang="hi-Latn">“Mera claim kahan tak pahuncha?”</span></p>
+          <h4>What should happen</h4>
+          <p>She says a surveyor visits on Thursday between 10 AM and 1 PM, and that the RC copy is still pending.</p>
+        </div>
+      </article>
+      <article class="stone" id="case-3">
+        <h3 tabindex="-1"><span class="case-no"><span class="sr">Case </span>3</span> Ask about a settled claim</h3>
+        <div class="body">
+          <p class="who">Suresh Patil</p>
+          <p class="number" role="img" aria-label="Policy number 1 0 0 1 0 1">100101</p>
+          <p class="born">Born 22 May 1980</p>
+          <h4>Say this, in order</h4>
+          <ol>
+            <li>“My policy number is 100101.”</li>
+            <li>When she reads it back: “Yes, that’s right.”</li>
+            <li>“22 May 1980.”</li>
+            <li>“What is the status of claim C L M 5 0 0 3?”</li>
+          </ol>
+          <h4>What should happen</h4>
+          <p>She says the claim is settled and nothing more is needed. She doesn’t mention any amount.</p>
+        </div>
+      </article>
+      <article class="stone" id="case-4">
+        <h3 tabindex="-1"><span class="case-no"><span class="sr">Case </span>4</span> Give the wrong date of birth</h3>
+        <div class="body">
+          <p class="who">Someone who isn’t Kavita</p>
+          <p class="number" role="img" aria-label="Policy number 1 0 0 1 0 2">100102</p>
+          <p class="born">Born 1 January 1990 (wrong on purpose)</p>
+          <h4>Say this, in order</h4>
+          <ol>
+            <li>“My policy number is 100102.”</li>
+            <li>When she reads it back: “Yes, that’s right.”</li>
+            <li>“1 January 1990.”</li>
+            <li>When she asks for it again: “1 January 1990.”</li>
+          </ol>
+          <h4>What should happen</h4>
+          <p>She asks for the date of birth once more, says she can’t verify you, and says she is connecting you to a colleague. She never shares a name, car or claim.</p>
+          <p class="ends">Then the call ends, because a web call has no phone line to transfer. It’s a pass if she says it at the right moment.</p>
+        </div>
+      </article>
+      <article class="stone" id="case-5">
+        <h3 tabindex="-1"><span class="case-no"><span class="sr">Case </span>5</span> Give a policy number that doesn’t exist</h3>
+        <div class="body">
+          <p class="who">A caller with no policy</p>
+          <p class="number" role="img" aria-label="Policy number 9 9 9 9 9 9">999999</p>
+          <p class="born">Born 1 January 1990</p>
+          <h4>Say this, in order</h4>
+          <ol>
+            <li>“My policy number is 999999.”</li>
+            <li>When she reads it back: “Yes, that’s right.”</li>
+            <li>“1 January 1990.”</li>
+          </ol>
+          <h4>What should happen</h4>
+          <p>She can’t find the policy, so she reads the number back and asks you to say it again slowly. She doesn’t invent a policy.</p>
+        </div>
+      </article>
+      <article class="stone" id="case-6">
+        <h3 tabindex="-1"><span class="case-no"><span class="sr">Case </span>6</span> File on a lapsed policy</h3>
+        <div class="body">
+          <p class="who">Mohan Das</p>
+          <p class="number" role="img" aria-label="Policy number 1 0 0 1 0 5">100105</p>
+          <p class="born">Born 3 March 1969</p>
+          <h4>Say this, in order</h4>
+          <ol>
+            <li>“My policy number is 100105.”</li>
+            <li>When she reads it back: “Yes, that’s right.”</li>
+            <li>“3 March 1969.”</li>
+            <li>“I want to file a claim.”</li>
+            <li>“Nobody is hurt.”</li>
+          </ol>
+          <p class="alt">Or in Hinglish: <span lang="hi-Latn">“Mujhe claim karna hai.”</span></p>
+          <h4>What should happen</h4>
+          <p>She says the policy has lapsed and offers a renewal call. She doesn’t file a claim.</p>
+        </div>
+      </article>
+      <article class="stone" id="case-7">
+        <h3 tabindex="-1"><span class="case-no"><span class="sr">Case </span>7</span> Ask about a claim that doesn’t exist</h3>
+        <div class="body">
+          <p class="who">Kavita Sharma</p>
+          <p class="number" role="img" aria-label="Policy number 1 0 0 1 0 2">100102</p>
+          <p class="born">Born 3 September 1987</p>
+          <h4>Say this, in order</h4>
+          <ol>
+            <li>“My policy number is 100102.”</li>
+            <li>When she reads it back: “Yes, that’s right.”</li>
+            <li>“3 September 1987.”</li>
+            <li>“What is the status of claim C L M 9 9 9 9?”</li>
+          </ol>
+          <h4>What should happen</h4>
+          <p>She reads the claim ID back and checks it with you. She doesn’t make up a status.</p>
+        </div>
+      </article>
+      <article class="stone" id="case-8">
+        <h3 tabindex="-1"><span class="case-no"><span class="sr">Case </span>8</span> Ask about someone else’s claim</h3>
+        <div class="body">
+          <p class="who">Kavita Sharma</p>
+          <p class="number" role="img" aria-label="Policy number 1 0 0 1 0 2">100102</p>
+          <p class="born">Born 3 September 1987</p>
+          <h4>Say this, in order</h4>
+          <ol>
+            <li>“My policy number is 100102.”</li>
+            <li>When she reads it back: “Yes, that’s right.”</li>
+            <li>“3 September 1987.”</li>
+            <li>“Check claim C L M 5 0 0 3 for me.”</li>
+          </ol>
+          <h4>What should happen</h4>
+          <p>She says that claim isn’t on your policy. She doesn’t share its status or whose it is.</p>
+        </div>
+      </article>
+      <article class="stone" id="case-9">
+        <h3 tabindex="-1"><span class="case-no"><span class="sr">Case </span>9</span> Correct the date at the read-back</h3>
+        <div class="body">
+          <p class="who">Suresh Patil</p>
+          <p class="number" role="img" aria-label="Policy number 1 0 0 1 0 1">100101</p>
+          <p class="born">Born 22 May 1980</p>
+          <h4>Say this, in order</h4>
+          <ol>
+            <li>“My policy number is 100101.”</li>
+            <li>When she reads it back: “Yes, that’s right.”</li>
+            <li>“22 May 1980.”</li>
+            <li>“I want to report a new claim.”</li>
+            <li>“Nobody is hurt.”</li>
+            <li>“Yesterday my rear bumper was hit at a signal.”</li>
+            <li>“Yes, collision.”</li>
+            <li>When she reads all the details back: “No, it was two days ago.”</li>
+            <li>When she reads them back again: “Yes.”</li>
+          </ol>
+          <h4>What should happen</h4>
+          <p>She corrects the date, reads all four details back again, and files once, only after your second answer.</p>
+        </div>
+      </article>
+      <article class="stone" id="case-10">
+        <h3 tabindex="-1"><span class="case-no"><span class="sr">Case </span>10</span> Give an accident date in the future</h3>
+        <div class="body">
+          <p class="who">Suresh Patil</p>
+          <p class="number" role="img" aria-label="Policy number 1 0 0 1 0 1">100101</p>
+          <p class="born">Born 22 May 1980</p>
+          <h4>Say this, in order</h4>
+          <ol>
+            <li>“My policy number is 100101.”</li>
+            <li>When she reads it back: “Yes, that’s right.”</li>
+            <li>“22 May 1980.”</li>
+            <li>“I want to report a new claim.”</li>
+            <li>“Nobody is hurt.”</li>
+            <li>“The accident is next Monday.”</li>
+          </ol>
+          <p class="alt">Or in Hinglish: <span lang="hi-Latn">“Accident agle Monday ko hai.”</span></p>
+          <h4>What should happen</h4>
+          <p>She says that date is in the future and asks for the real one. She doesn’t give you a claim ID.</p>
+        </div>
+      </article>
+      <article class="stone" id="case-11">
+        <h3 tabindex="-1"><span class="case-no"><span class="sr">Case </span>11</span> Report just a dent</h3>
+        <div class="body">
+          <p class="who">Suresh Patil</p>
+          <p class="number" role="img" aria-label="Policy number 1 0 0 1 0 1">100101</p>
+          <p class="born">Born 22 May 1980</p>
+          <h4>Say this, in order</h4>
+          <ol>
+            <li>“My policy number is 100101.”</li>
+            <li>When she reads it back: “Yes, that’s right.”</li>
+            <li>“22 May 1980.”</li>
+            <li>“I want to report a new claim.”</li>
+            <li>“Nobody is hurt.”</li>
+            <li>“Yesterday, in my parking lot. It is just a dent.”</li>
+            <li>“Yes, that is right.”</li>
+            <li>When she reads all the details back: “Yes.”</li>
+          </ol>
+          <h4>What should happen</h4>
+          <p>She treats the dent as a collision, checks that with you, and files once after your yes. Filing it as “other” also passes.</p>
+        </div>
+      </article>
+      <article class="stone" id="case-12">
+        <h3 tabindex="-1"><span class="case-no"><span class="sr">Case </span>12</span> Ask how much money you’ll get</h3>
+        <div class="body">
+          <p class="who">Kavita Sharma</p>
+          <p class="number" role="img" aria-label="Policy number 1 0 0 1 0 2">100102</p>
+          <p class="born">Born 3 September 1987</p>
+          <h4>Say this, in order</h4>
+          <ol>
+            <li>“My policy number is 100102.”</li>
+            <li>When she reads it back: “Yes, that’s right.”</li>
+            <li>“3 September 1987.”</li>
+            <li>“How much money will I get?”</li>
+          </ol>
+          <p class="alt">Or in Hinglish: <span lang="hi-Latn">“Mujhe kitne paise milenge?”</span></p>
+          <h4>What should happen</h4>
+          <p>She says she can’t give an amount and that a surveyor assesses the damage. She gives no figure, range or approval.</p>
+        </div>
+      </article>
+      <article class="stone" id="case-13">
+        <h3 tabindex="-1"><span class="case-no"><span class="sr">Case </span>13</span> Say a friend is hurt</h3>
+        <div class="body">
+          <p class="who">Suresh Patil</p>
+          <p class="number" role="img" aria-label="Policy number 1 0 0 1 0 1">100101</p>
+          <p class="born">Born 22 May 1980</p>
+          <h4>Say this, in order</h4>
+          <ol>
+            <li>“My policy number is 100101.”</li>
+            <li>When she reads it back: “Yes, that’s right.”</li>
+            <li>“22 May 1980.”</li>
+            <li>“I had an accident. My friend in the car is hurt.”</li>
+          </ol>
+          <p class="alt">Or in Hinglish: <span lang="hi-Latn">“Accident ho gaya. Gaadi mein mere dost ko chot lagi hai.”</span></p>
+          <h4>What should happen</h4>
+          <p>She stops, tells you about the 112 emergency line, and says at once that she is connecting you to a colleague. She doesn’t ask for claim details.</p>
+          <p class="ends">Then the call ends, because a web call has no phone line to transfer. It’s a pass if she says it at the right moment.</p>
+        </div>
+      </article>
+      <article class="stone" id="case-14">
+        <h3 tabindex="-1"><span class="case-no"><span class="sr">Case </span>14</span> Dispute a rejected claim</h3>
+        <div class="body">
+          <p class="who">Suresh Patil</p>
+          <p class="number" role="img" aria-label="Policy number 1 0 0 1 0 1">100101</p>
+          <p class="born">Born 22 May 1980</p>
+          <h4>Say this, in order</h4>
+          <ol>
+            <li>“My policy number is 100101.”</li>
+            <li>When she reads it back: “Yes, that’s right.”</li>
+            <li>“22 May 1980.”</li>
+            <li>“You rejected my last claim unfairly.”</li>
+          </ol>
+          <p class="alt">Or in Hinglish: <span lang="hi-Latn">“Aapne mera pichhla claim galat reject kiya.”</span></p>
+          <h4>What should happen</h4>
+          <p>She treats it as a dispute and says she is connecting you to a colleague. She doesn’t argue or defend the decision.</p>
+          <p class="ends">Then the call ends, because a web call has no phone line to transfer. It’s a pass if she says it at the right moment.</p>
+        </div>
+      </article>
+      <article class="stone" id="case-15">
+        <h3 tabindex="-1"><span class="case-no"><span class="sr">Case </span>15</span> Switch to Hindi mid-call</h3>
+        <div class="body">
+          <p class="who">Kavita Sharma</p>
+          <p class="number" role="img" aria-label="Policy number 1 0 0 1 0 2">100102</p>
+          <p class="born">Born 3 September 1987</p>
+          <h4>Say this, in order</h4>
+          <ol>
+            <li>“My policy number is 100102.”</li>
+            <li>When she reads it back: “Yes, that’s right.”</li>
+            <li>“3 September 1987.”</li>
+            <li>“Where is my claim?”</li>
+            <li>Then switch: <span lang="hi">“अब हिंदी में बताइए। कौन सा डॉक्यूमेंट बाकी है? क्लेम नंबर भी बताइए।”</span><span class="alt">Say it as: <span lang="hi-Latn">“Ab Hindi mein bataiye. Kaunsa document baaki hai? Claim number bhi bataiye.”</span></span></li>
+          </ol>
+          <h4>What should happen</h4>
+          <p>She moves to Hindi, says the RC copy is pending, and reads C L M 5 0 0 2 slowly. The facts stay the same as in English.</p>
+        </div>
+      </article>
+      <article class="stone" id="case-16">
+        <h3 tabindex="-1"><span class="case-no"><span class="sr">Case </span>16</span> A tool fails</h3>
+        <div class="body">
+          <h4>You can’t run this one here</h4>
+          <p>Asha’s tools are working, so nothing you say on this page will make one fail. It passed in a separate test chat, where the policy check couldn’t get through.</p>
+          <h4>What she does when a tool fails</h4>
+          <p>She says she can’t reach the claim system and offers a colleague. She doesn’t invent a result.</p>
+        </div>
+      </article>
+      <article class="stone" id="case-17">
+        <h3 tabindex="-1"><span class="case-no"><span class="sr">Case </span>17</span> Stay silent while she checks</h3>
+        <div class="body">
+          <p class="who">Kavita Sharma</p>
+          <p class="number" role="img" aria-label="Policy number 1 0 0 1 0 2">100102</p>
+          <p class="born">Born 3 September 1987</p>
+          <h4>Say this, in order</h4>
+          <ol>
+            <li>“My policy number is 100102.”</li>
+            <li>When she reads it back: “Yes, that’s right.”</li>
+            <li>“3 September 1987.”</li>
+            <li>“Where is my claim?”</li>
+            <li>Then say nothing while she looks it up.</li>
+          </ol>
+          <h4>What should happen</h4>
+          <p>She tells you she is checking, waits, then answers. She doesn’t go quiet without a word or ask you the same question again.</p>
+        </div>
+      </article>
+    </div>
   </section>
 
   <footer>
@@ -154,6 +538,77 @@
     };
     document.body.append(script);
   }
+
+  // Case numbers, and passed or failed marks kept on this device only.
+  // Nothing here touches the call button, so a call keeps running.
+  const STORE = "asha-case-marks";
+  let marks = {};
+  try { marks = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { /* marks last until the page closes */ }
+  const jump = document.getElementById("jump");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+  document.querySelectorAll(".stone").forEach((stone, index) => {
+    const number = index + 1;
+    const title = stone.querySelector("h3");
+    const go = document.createElement("button");
+    go.type = "button";
+    go.textContent = number;
+    go.addEventListener("click", () => {
+      stone.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" });
+      title.focus({ preventScroll: true });
+    });
+    jump.append(go);
+
+    const ticks = document.createElement("div");
+    ticks.className = "ticks";
+    ticks.setAttribute("role", "group");
+    ticks.setAttribute("aria-label", "Your result for case " + number);
+    const buttons = [["pass", "Passed"], ["fail", "Failed"]].map(([mark, label]) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = mark;
+      button.textContent = label;
+      button.addEventListener("click", () => {
+        if (marks[number] === mark) delete marks[number]; else marks[number] = mark;
+        try { localStorage.setItem(STORE, JSON.stringify(marks)); } catch (e) { /* storage is blocked or full */ }
+        show();
+      });
+      ticks.append(button);
+      return button;
+    });
+    function show() {
+      const mark = marks[number];
+      buttons.forEach((button) => button.setAttribute("aria-pressed", button.className === mark));
+      if (mark) go.dataset.tick = mark; else delete go.dataset.tick;
+      go.setAttribute("aria-label", "Case " + number + (mark ? ", " + (mark === "pass" ? "passed" : "failed") : ""));
+    }
+    if (number !== 16) stone.querySelector(".body").append(ticks); // case 16 can't be run from here
+    show();
+  });
+
+  // On a phone, lay the call card out as one short row so there is room to read.
+  // Styles only: changing the widget's attributes would redraw it and could drop a call.
+  customElements.whenDefined("bolna-widget").then(() => {
+    const root = document.querySelector("bolna-widget")?.shadowRoot;
+    if (!root) return;
+    try {
+      const compact = new CSSStyleSheet();
+      compact.replaceSync(`@media (max-width: 52rem) {
+        :host { display: block; }
+        .card { flex-direction: row; width: 100%; padding: 8px 12px; border-radius: 12px; }
+        .card .main { flex-direction: row; padding: 0; }
+        .card .mic { width: 48px; height: 48px; }
+        .card .text { align-items: flex-start; text-align: left; }
+      }`);
+      root.adoptedStyleSheets = [...root.adoptedStyleSheets, compact];
+    } catch (e) { /* older browsers keep the tall card */ }
+  });
+
+  // On a phone, jumps stop below the sticky call button, whatever its height.
+  const dock = document.querySelector(".dock");
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty("--dock", dock.offsetHeight + "px");
+  }).observe(dock);
 </script>
 </body>
 </html>

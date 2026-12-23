@@ -43,7 +43,7 @@ flowchart LR
 
 | Step | What happens | Tool | Gate |
 | --- | --- | --- | --- |
-| 1 | Greet, say it is an AI assistant, offer English or Hindi, then follow the caller's language | none | Injury at any point means the 112 line, then transfer |
+| 1 | Greet, say the call is recorded, offer English or Hindi, then follow the caller's language | none | Injury at any point means the 112 line, then transfer |
 | 2 | Policy number, then date of birth | `verify_policy` | Nothing is shared before `verified` is true. A second failure means transfer. |
 | 3 | New claim or status? | none | none |
 | 4a | New claim: is anyone hurt? Then date, damage type, what happened | none | Injury means transfer at once. A lapsed policy means no filing. |
@@ -86,8 +86,8 @@ flowchart LR
 ## Set-up
 
 1. Create the agent in Bolna Agent Studio. In the Agent tab, set English as the default language and add Hindi. Paste the block from [prompt.md](prompt.md) into the canvas.
-   - English welcome message: "Hi, this is Asha from Acko claims. I'm an AI assistant, and this call is recorded for quality. We can talk in English or Hindi. What's your policy number?"
-   - Hindi welcome message: "नमस्ते, मैं आशा, Acko की AI claim assistant हूँ। यह call record हो सकती है। आप हिंदी या English में बात कर सकते हैं। कृपया अपना policy number बताइए।"
+   - English welcome message: "Hi, this is Asha from Acko claims, on a recorded line. We can talk in English or Hindi. What's your policy number?"
+   - Hindi welcome message: "नमस्ते, मैं आशा, Acko claims से। यह कॉल रिकॉर्ड हो रही है। हम हिंदी या English में बात कर सकते हैं। आपका पॉलिसी नंबर क्या है?"
 2. In the Languages tab, give each language its own transcriber and native voice. Set switching to "requested or auto detected".
 3. In the Tools tab, choose Write manually and paste each file in [tools/](tools/). Replace `<CLASS_KEY>` with the class key from the domain pack. Save after each tool.
 4. Add Bolna's Transfer Call tool with the handoff number in +91 format. Save.
