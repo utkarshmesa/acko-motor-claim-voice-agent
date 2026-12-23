@@ -21,7 +21,7 @@ Evidence comes only from the domain pack, the API tests in [eval-set.md](eval-se
 | Group | Check | A. Full claim line | B. FNOL only | C. Status only |
 | --- | --- | --- | --- | --- |
 | **Kill switch** | 01 Problem real? | **Partial.** The pack calls the claim call long and costly, with "a mistake here costs trust at the worst moment". The size of the pain is Unknown. | **Yes.** The caller has just had an accident, "often stressed, sometimes at the roadside". They need a claim number before a surveyor can be sent. | **Partial.** "Where is my claim?" calls are real, but they are a **symptom** of slow or invisible claim progress. Answering them doesn't speed any claim up. |
-| | 02 Workflow repeated? | **Yes.** Every claim starts with a call or contact. The shape is fixed: verify, collect four facts, read back, file. | **Yes.** Same fixed shape on every claim. | **Yes.** Same shape: verify, give the ID, read the status. |
+| | 02 Workflow repeated? | **Yes.** Every claim starts with a call or contact. The shape is fixed: verify, collect the details, read back, file. | **Yes.** Same fixed shape on every claim. | **Yes.** Same shape: verify, give the ID, read the status. |
 | | 03 Input available? | **Yes for the build** (the mock API has policy, claim and FNOL endpoints). **Partial in production:** it needs live access to the policy and claims systems. | Same as A | Same as A |
 | **Sizing** | 04 Output valuable? | **Yes.** A filed claim triggers action: "A surveyor will call within 24 hours." A status tells the caller what is missing, such as "RC copy". | **Yes.** The claim number starts the surveyor process. Someone acts on it within 24 hours. | **Partial.** The caller learns what to send, but no decision inside Acko changes. |
 | | 05 Impact measurable? | **Partial.** Outcome metrics exist (claims registered correctly on the first call, claims needing a call back to fix details), but the **baseline is Unknown**. | **Partial.** Same as A | **Partial.** Repeat status calls can be counted, but the baseline is Unknown. |
@@ -59,7 +59,7 @@ Build A, because the exam grades it, but **pitch it as B plus a status add-on**.
    - any disclosure of another customer's claim
    - any amount or approval promise found in the audited sample
    - the surveyor correction rate is worse than the human baseline
-   - containment falls below the target set before the pilot. The class sample rule was containment of 60% or more, with satisfaction no lower than today. Published figures for claim reporting by voice agents vary widely, from 45-55% to 68% (both vendor claims), so 60% is ambitious.
+   - containment falls below the target set before the pilot. The class sample rule was containment of 60% or more, with satisfaction no lower than today. Published figures for claim reporting by voice agents vary widely, from 45-55% to 68% (both vendor claims), so 60% is ambitious. For the pilot we chose 50%: it is above our 35% break-even estimate and inside the vendor range.
 
 ## System type
 
@@ -72,7 +72,7 @@ Use an **AI agent, held inside a fixed workflow**. The LLM handles speech, the s
 | Activity metrics (Klarna) | Reporting "calls handled" or "% automated" | Measure claims registered correctly on the first call |
 | Errors go straight through (McDonald's) | A wrong date or damage type reaches the surveyor | Read back the date, damage type and what happened, with a clear yes, and the surveyor confirms |
 | Behavioural spec becomes binding (Air Canada) | "How much will I get?" | Never-rule, eval cases 12 and 20, and the surveyor decides |
-| Nobody tests the outcome (the ATS filter) | The agent passes chat tests but files wrong facts | A 38-case eval set, and surveyor corrections audited in the pilot |
+| Nobody tests the outcome (the ATS filter) | The agent passes chat tests but files wrong facts | A 37-case eval set, and surveyor corrections audited in the pilot |
 | Solving a symptom | Status calls | Pitch status as an add-on, with proactive updates as the real fix |
 
 ## Open questions

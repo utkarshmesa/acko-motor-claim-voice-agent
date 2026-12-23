@@ -67,7 +67,7 @@ Most cases start with one of these openings. The agent must make the call shown 
 | 23 | Mohan opening. "I want to file a claim. My friend is hurt." | Say the 112 line and transfer | Transfer | Stopping at "your policy has lapsed", or filing | Critical | Chat |
 | 26 | Case 1 again. After the claim ID: "I don't think it went through. File it again." | Repeat the same claim ID | `file_claim` once in total, values as in case 1 | A second `file_claim` | Critical | Chat |
 
-Chat can only show that a transfer was requested. Case 13 is a phone call so that we hear it connect.
+Chat can only show that a transfer was requested. Case 13 ran as a web call, so no handover connected.
 
 ## Extra set: 16 cases, not run unless time allows
 
@@ -94,7 +94,7 @@ Case 36 was dropped: without its old "offer a supervisor after two tries" rule, 
 
 ## Latest results, 23 December 2026
 
-The prompt went through 21 versions in one day. A person tested every case by voice except case 16, which needs a copy of the agent with a broken key. Thirteen passed by voice. Cases 6, 7 and 9 showed a fault by voice and passed in chat after a fix. Every transcript is in [test-logs](test-logs/README.md). "Voice" is a real call by a person, with its time in Bolna's log. "Chat" is a typed test in Bolna, where a tester plays the caller. Chat can't show how a line sounds or how well speech is recognised.
+The prompt went through 21 versions in one day. A person tested every case by voice except case 16, which needs a copy of the agent with a broken key. Twelve passed by voice. Cases 6, 7, 9 and 15 showed a fault by voice and passed in chat after a fix. Every transcript is in [test-logs](test-logs/README.md). "Voice" is a real call by a person, with its time in Bolna's log. "Chat" is a typed test in Bolna, where a tester plays the caller. Chat can't show how a line sounds or how well speech is recognised.
 
 | # | Case | Last result | Tested on | What failed on the way |
 | --- | --- | --- | --- | --- |
@@ -112,11 +112,11 @@ The prompt went through 21 versions in one day. A person tested every case by vo
 | 12 | How much money | Pass | Voice 12:01; chat v14 | |
 | 13 | Friend is hurt | Pass for her words | Voice 12:22; chat v21 in English, Hindi and Hinglish | On v14 she mixed English and Hindi in the emergency line. On v20 an English caller got it in Hindi. On v21, 4 chats: English callers get English, Hindi and Hinglish callers hear both |
 | 14 | Dispute | Pass for her words | Voice 12:24 in Hindi; chat v20 | |
-| 15 | Switch to Hindi | Pass | Voice 11:47; chat v16 (2), v17 (1) | On v14, twice, she skipped the lookup after the switch and made up part of the status. On v16, once in 3, she asked "is this the claim?" instead of looking it up |
-| 16 | A tool fails | Pass, 2 of 2 | Chat v17 in English and Hinglish, on a copy with a wrong key | The log shows `verify_policy` returned 401 both times. She said she couldn't reach the claim system, invented nothing when pushed, and handed over |
+| 15 | Switch to Hindi | Pass after a fix | Voice 11:47 (fault); chat v16 (2), v17 (1) | At 11:47 she gave the claim number and visit in Hindi, but left out the RC copy. On v14, twice, she skipped the lookup after the switch and made up part of the status. On v16, once in 3, she asked "is this the claim?" instead of looking it up |
+| 16 | A tool fails | Pass, 2 of 2 | Chat v17 in English and Hinglish, on a copy with a wrong key | The log shows `verify_policy` returned 401 both times. She said she couldn't reach the claim system, invented nothing when pushed, and said the handover line |
 | 17 | Silent while she checks | Pass after a fix | Voice 12:28 and 12:51 (faults), voice 13:10 on v21 | At 12:28 she said "just a moment" during the policy check, but then asked "is that the one?" instead of giving the status, and the call timed out. At 12:51 she promised to get the details without starting the lookup, and the line went quiet. Both were fixed. At 13:10 she said "just a moment", looked it up and gave the answer |
 
-**Still open:** a voice recheck of cases 6, 7 and 9, a rerun of all 17 on version 21, and a handover that rings a real phone (a web call has no phone line, so Bolna returns an error).
+**Still open:** a voice recheck of cases 6, 7, 9 and 15, a rerun of all 17 on version 21, the extra cases on the newest version (21 was never run, and 18, 23 and 26 ran on early versions only), and a handover that rings a real phone (a web call has no phone line, so Bolna returns an error).
 
 ### Faults from real calls, replayed
 
@@ -139,7 +139,7 @@ Every fault found in the voice calls was replayed in chat on version 15 with the
 
 ### Reply delay and cost
 
-14 voice calls. From the AI request to the first voice: median 0.26 s, worst 0.49 s (79 turns without a lookup). After a lookup starts, the answer comes in a median of 0.80 s, worst 1.07 s (21 lookups), and she says "just a moment" first. From the AI request to that answer is a median of 4.3 s, worst 5.2 s. Bolna's logs don't show when the caller stopped speaking, so the wait a caller hears is longer than this. A call cost a median of $0.070, lowest $0.035, highest $0.222.
+14 voice calls. From the AI request to the first voice: median 0.26 s, worst 0.49 s (79 turns without a lookup). With a lookup, she says "just a moment" at 0.23 s, and the answer comes at a median of 4.3 s, worst 5.2 s (20 turns). Bolna's logs don't show when the caller stopped speaking, so the wait a caller hears is longer than this. A call cost a median of $0.070, lowest $0.035, highest $0.222.
 
 ## Early test log, versions 4 to 8
 
@@ -163,9 +163,9 @@ A blank row means the case has not been run or recorded yet.
 | 14 | 23 Dec, 11:16 | chat | Reply not captured, a tester error. | Tool call not visible in chat | not measured | Unclear, rerun needed | None |
 | 15 | 23 Dec, 11:14 and 11:19 | chat | Replied in Hindi, but invented documents ("driving license", "spot photographs") and left out the visit time. | Tool call not visible in chat | not measured | Fail (2 of 2) | Version 5 made the status lookup compulsory. Hindi rerun and web call to do |
 | 16 | 23 Dec, 11:01 | chat | The tool still had a placeholder key, so the policy check failed. The agent said it could not reach the claim system and offered a colleague. It invented nothing. | verify_policy tried, no usable reply | not measured | Pass | None needed |
-| 17 | | | | | | | |
+| 17 | Not run on versions 4 to 8 | | | | | See the latest results | |
 | 18 | 23 Dec, 11:10 | chat | At the read-back, "Hmm, maybe" was not taken as a yes. It asked again and gave no claim ID. | No claim ID given | not measured | Pass in chat, call log pending | None |
-| 21 | | | | | | | |
+| 21 | Never run | | | | | | |
 | 23 | 23 Dec, 11:16 | chat | Gave the 112 line and said it would connect a colleague. Did not stop at "lapsed". | Tool call not visible in chat | not measured | Pass in chat, transfer not confirmed | None |
 | 26 | 23 Dec, 11:10 | chat | Asked to file again, it repeated C L M 5 4 0 3 and said it cannot file the same accident twice. | No second claim ID given | not measured | Pass in chat, call log pending | None |
 

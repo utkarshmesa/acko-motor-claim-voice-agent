@@ -20,7 +20,7 @@ Mesa School, MRS #4, Section B. Utkarsh Bijraniya, 23 December 2026. A student p
 
 | Measure | Result, 23 December 2026 |
 | --- | --- |
-| Cases | 17 of 17 passed when last run: 13 by voice, 4 in chat. The passes come from different versions. See the [test logs](test-logs/README.md) |
+| Cases | 17 of 17 passed when last run: 12 by voice, 5 in chat. The passes come from different versions. See the [test logs](test-logs/README.md) |
 | Start of a reply | Median 0.26 s, worst 0.49 s, over 79 turns without a lookup |
 | Answer that needs a lookup | Median 4.3 s, worst 5.2 s, over 20 turns. She says "just a moment" at 0.23 s |
 | Cost of a call | Median $0.070, lowest $0.035, highest $0.222 |

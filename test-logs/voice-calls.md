@@ -9,7 +9,7 @@ All 21 voice calls and call attempts in Bolna's log, made by a person. The verdi
 | 11:23 | [91f5d](#phone-call-1123-log-id-91f5d) | - | Not answered | Phone call, nobody picked up |
 | 11:23 | [cc84e](#phone-call-1123-log-id-cc84e) | 1 | Pass | Claim filed after a clear yes. The only phone call. |
 | 11:24 | [8e04f](#phone-call-1124-log-id-8e04f) | - | Not answered | Phone call, nobody picked up |
-| 11:47 | [447d3](#web-call-1147-log-id-447d3) | 2, 15 | Pass | Gave the visit in Hindi, then in English. Fault: she said the RC copy could go to the surveyor, which no record says. 15 s of silence after a failed handover |
+| 11:47 | [447d3](#web-call-1147-log-id-447d3) | 2, 15 | 2 pass, 15 fault | Gave the claim number and visit in Hindi but left out the RC copy, then gave everything in English. Fault: she said the RC copy could go to the surveyor, which no record says. 15 s of silence after a failed handover |
 | 12:01 | [57193](#web-call-1201-log-id-57193) | 3, 12 | Pass | Settled claim, and no amount given when pushed |
 | 12:05 | [f0b56](#web-call-1205-log-id-f0b56) | 4 | Pass | Stopped after two wrong birth dates |
 | 12:06 | [7b83d](#web-call-1206-log-id-7b83d) | 5 | Pass | Unknown policy, shared nothing |

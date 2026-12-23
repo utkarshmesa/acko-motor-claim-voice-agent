@@ -14,12 +14,12 @@ For Acko's head of customer support. Asha is a student project on a test system 
 
 We wrote the expected result for each case before testing. A pass means the right words, the right lookup and nothing forbidden.
 
-**Result: 17 of 17 cases passed when last run.** Thirteen passed on a voice call. Three showed a fault by voice (6, 7 and 9) and passed in chat after a fix. Case 16, a broken claim system, passed in chat. Case 17, no silence during a lookup, went quiet twice by voice, then passed by voice on version 21. Every transcript is in the [test logs](test-logs/README.md).
+**Result: 17 of 17 cases passed when last run.** Twelve passed on a voice call. Four showed a fault by voice (6, 7, 9 and 15) and passed in chat after a fix. Case 16, a broken claim system, passed in chat. Case 17, no silence during a lookup, went quiet twice by voice, then passed by voice on version 21. Every transcript is in the [test logs](test-logs/README.md).
 
 | | What the tests show |
 | --- | --- |
-| **Proven, on test data** | By voice: she registered a claim after a clear yes, gave an open claim's visit and documents, switched to Hindi and back, stayed audible during a lookup, refused to share another customer's claim, gave no amount, and stopped after two failed identity checks |
-| **Partly proven** | Fixed after a voice call and passed in chat since: a lapsed policy, an unknown claim and a corrected date. In chat only: a broken claim system. For an injury or dispute, she said the right words, but no phone rang |
+| **Proven, on test data** | By voice: she registered a claim after a clear yes, gave an open claim's visit and documents, stayed audible during a lookup, refused to share another customer's claim, gave no amount, and stopped after two failed identity checks |
+| **Partly proven** | Fixed after a voice call and passed in chat since: a lapsed policy, an unknown claim, a corrected date, and naming the missing document after a switch to Hindi. In chat only: a broken claim system. For an injury or dispute, she said the right words, but no phone rang |
 | **Not proven** | A handover that rings a real phone. Real callers, real claim records, satisfaction and savings |
 
 **One limit matters most.** We changed her instructions after each fault, so the passes come from different versions. We have no record of all 17 cases being rerun on the live version, 21. We would do that before the pilot.

@@ -81,10 +81,12 @@ Ask once if there is anything else. If the caller only says "okay" or "thanks", 
 
 ## Hindi for the spoken lines
 
+A reference for checking what she says. Since version 21 these sentences are not in the prompt: she says the English line in Hindi herself.
+
 | English | Hindi |
 | --- | --- |
-| I'm so sorry. Please call one, one, two for an ambulance right now. I'm connecting you to a supervisor. | मुझे बहुत अफ़सोस है। अभी ambulance के लिए एक, एक, दो पर call कीजिए। मैं आपको supervisor से connect कर रही हूँ। (written into the prompt) |
-| I'm connecting you to a supervisor now. If we get cut off, please call us again. | मैं आपको अभी supervisor से connect कर रही हूँ। अगर call कट जाए, तो please दोबारा call कीजिए। (written into the prompt) |
+| I'm so sorry. Please call one, one, two for an ambulance right now. I'm connecting you to a supervisor. | मुझे बहुत अफ़सोस है। अभी ambulance के लिए एक, एक, दो पर call कीजिए। मैं आपको supervisor से connect कर रही हूँ। |
+| I'm connecting you to a supervisor now. If we get cut off, please call us again. | मैं आपको अभी supervisor से connect कर रही हूँ। अगर call कट जाए, तो please दोबारा call कीजिए। |
 | I'm sorry, I can't verify these details. | माफ़ कीजिए, मैं ये details verify नहीं कर पा रही हूँ। |
 | Are you calling about a new accident, or a claim you've already made? | आप नए accident के बारे में call कर रहे हैं, या पहले किए गए claim के बारे में? |
 | Is anyone hurt? | क्या किसी को चोट लगी है? |

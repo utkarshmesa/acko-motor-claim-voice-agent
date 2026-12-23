@@ -21,7 +21,7 @@ A policy holder calls Acko's claim line after an accident. The agent verifies th
 | System prompt | [prompt.md](prompt.md), one prompt for English and Hindi |
 | Tool JSON | [tools/](tools/) |
 
-The Bolna API key is in the submission sheet only. The tool JSON here has `<CLASS_KEY>` in place of the class key.
+The Bolna API key is in the submission sheet only. The tool JSON here has `<CLASS_KEY>` in place of the class key. The call page holds a Bolna public widget key (it starts with `pk_`), which can only start web calls. It is not the API key.
 
 ## Components map
 
@@ -82,7 +82,7 @@ flowchart LR
 
 | Measure | Value |
 | --- | --- |
-| Eval cases passed | 17 of 17 when last run: 13 by voice, 4 in chat. The passes come from different versions. Details in [eval-set.md](eval-set.md) |
+| Eval cases passed | 17 of 17 when last run: 12 by voice, 5 in chat. The passes come from different versions. Details in [eval-set.md](eval-set.md) |
 | Reply delay, median and worst | 0.26 s and 0.49 s without a lookup (79 turns). With a lookup: "just a moment" at 0.23 s, the answer at 4.3 s and 5.2 s (20 turns). From Bolna's logs, AI request to first voice, so callers wait longer than this |
 | Cost per call | Median $0.070, lowest $0.035, highest $0.222, over 14 voice calls. Charges may not be final |
 
