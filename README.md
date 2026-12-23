@@ -10,7 +10,7 @@ A policy holder calls Acko's claim line after an accident. The agent verifies th
 
 | What | Link |
 | --- | --- |
-| Bolna agent ID | 8ceaf357-342f-4c25-98aa-8891d0f5244b |
+| Bolna agent ID | In the submission form only, because Bolna lets people import an agent by its ID |
 | Web call link | TODO |
 | 60-second recording of one full call | TODO |
 | Pitch deck | TODO |
