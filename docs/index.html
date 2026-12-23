@@ -56,6 +56,7 @@
   .intro, .dock, .hint { color: #fff; padding-inline: 2rem; }
   h1 { font-size: 2.125rem; line-height: 1.15; letter-spacing: -.01em; }
   .intro p { margin-top: .75rem; color: #e6e1fa; }
+  .intro .how { color: #fff; font-size: 1.125rem; line-height: 1.45; font-weight: 500; }
   .hint { color: #e6e1fa; font-size: .875rem; line-height: 1.55; }
   bolna-widget {
     display: block;
@@ -63,6 +64,17 @@
     --bw-fg: #040222;
     --bw-muted: #5b5675;
   }
+  /* Holds the button's place while its script loads. */
+  bolna-widget:not(:defined) {
+    display: grid;
+    place-items: center;
+    min-height: 7rem;
+    border-radius: 1.125rem;
+    background: #2fd16f;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  bolna-widget:not(:defined)::before { content: "Loading the call button"; }
   .waiting {
     background: var(--card);
     color: var(--ink);
@@ -226,8 +238,8 @@
       background: linear-gradient(var(--night) 0%, var(--indigo) 60%, #4527a0 100%);
     }
     .intro { padding-top: 2rem; }
-    .dock { padding-block: 1.5rem; }
-    .call { margin-bottom: 1rem; }
+    .dock { padding-block: 1.25rem 1.5rem; }
+    .call { margin-bottom: 1.5rem; }
     .hint { padding-bottom: 1.5rem; }
     .cases { padding-top: 2.5rem; }
   }
@@ -254,9 +266,12 @@
     .intro, .dock, .hint { padding-inline: 1.25rem; }
     .intro { background: linear-gradient(var(--night), var(--indigo)); padding-block: 1.25rem .875rem; }
     .intro p { margin-top: .5rem; font-size: .9375rem; }
+    .intro .how { font-size: 1rem; }
+    .waiting { padding: .625rem .875rem; font-size: .875rem; line-height: 1.45; }
+    bolna-widget:not(:defined) { min-height: 5.25rem; }
     h1 { font-size: 1.625rem; }
     .dock { position: sticky; top: 0; z-index: 2; background: var(--indigo); padding-block: .625rem; }
-    .call { margin-bottom: .5rem; }
+    .call { margin-bottom: .875rem; }
     .jump { gap: .25rem; }
     .jump button { height: 2.25rem; font-size: .9375rem; border-radius: .375rem; gap: 0; }
     .jump button[data-tick]::after { width: .625rem; height: .625rem; }
@@ -274,6 +289,7 @@
     <div class="intro">
     <h1>Call Asha about a car claim</h1>
     <p>Asha is an AI voice agent. She can register a new motor claim or tell you where an existing one stands, in English or Hindi.</p>
+    <p class="how">Pick a case, press the button, and read out the caller’s lines.</p>
     </div>
     <div class="dock">
       <div class="call" id="call">
@@ -286,7 +302,7 @@
 
   <section class="cases">
     <h2>17 calls to try</h2>
-    <p>Start the call, pick a case and play the caller. You can scroll and jump between cases while you talk. Start a new call for each case.</p>
+    <p>Pick a case, press “Call Asha now” and read out the caller’s lines. You can scroll and jump between cases while you talk. Start a new call for each case.</p>
     <div class="stones">
       <article class="stone" id="case-1">
         <h3 tabindex="-1"><span class="case-no"><span class="sr">Case </span>1</span> File a new claim</h3>
@@ -751,7 +767,7 @@
     const widget = document.createElement("bolna-widget");
     const settings = {
       "agent-id": AGENT_ID, "public-key": PUBLIC_KEY, variant: "card",
-      heading: "Start the call", subheading: "Speak in English or Hindi", color: "#0a7f43"
+      heading: "Call Asha now", subheading: "Free test call in your browser. No phone needed.", color: "#0a7f43"
     };
     for (const name in settings) widget.setAttribute(name, settings[name]);
     widget.addEventListener("error", (event) => {
@@ -766,6 +782,7 @@
     script.src = "https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js";
     script.async = true;
     script.onerror = () => {
+      widget.hidden = true;
       status.hidden = false;
       status.textContent = "The call button couldn’t load. Check your connection and reload the page.";
     };
@@ -819,23 +836,94 @@
     show();
   });
 
-  // On a phone or a short screen, lay the call card out as one short row so there is room to read.
-  // Styles only: changing the widget's attributes would redraw it and could drop a call.
+  // Dress the widget as one big call button, and say plainly what each state means.
+  // Looks and words only: the widget still runs the call. Its attributes are left alone,
+  // because changing them would redraw it.
+  const LOOK = `
+    :host { display: block; --face: #2fd16f; --lift: #5be08f; --edge: #0c7a3c; --text: #040222; --icon: #0a6b39; }
+    :host([data-phase="connecting"]) { --face: #f4d926; --lift: #ffe94f; --edge: #a08a00; --icon: #040222; }
+    :host([data-phase="active"]) { --face: #c8271b; --lift: #dc3428; --edge: #76120b; --text: #fff; --icon: #c8271b; }
+    :host([data-phase="mic-blocked"]), :host([data-phase="busy"]), :host([data-phase="failed"]), :host([data-phase="unavailable"]) {
+      --face: #fff; --lift: #fbe6e3; --edge: #a49bd0; --icon: #a8251c; }
+    .card { flex-direction: row; align-items: stretch; gap: 12px; width: 100%; padding: 0 0 6px; background: none; border: 0; border-radius: 0; }
+    .card .main { position: relative; flex: 1; min-width: 0; min-height: 112px; flex-direction: row; gap: 18px; padding: 14px 22px;
+      border-radius: 18px; background: var(--face); color: var(--text);
+      box-shadow: 0 6px 0 var(--edge), 0 14px 24px rgb(4 2 34 / .4);
+      transition: transform .08s; }
+    .card .main:hover { background: var(--lift); }
+    .card .main:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--edge), 0 4px 8px rgb(4 2 34 / .4); }
+    .card .main:focus-visible, .card .mute:focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
+    :host([data-phase="active"]) .main { outline: 2px solid #fff; outline-offset: -2px; }
+    .card .text { align-items: flex-start; text-align: left; gap: 4px; }
+    .card .heading { font-size: 28px; line-height: 1.15; letter-spacing: -.01em; }
+    .card .status { font-size: 15px; line-height: 1.35; color: inherit; }
+    .card .mic { width: 60px; height: 60px; background: #fff; }
+    :host([data-phase="mic-blocked"]) .mic, :host([data-phase="busy"]) .mic, :host([data-phase="failed"]) .mic, :host([data-phase="unavailable"]) .mic { background: #fbe6e3; }
+    .mic svg { display: none; }
+    .mic::before { inset: 0; background: rgb(255 255 255 / .35); transform: scale(calc(1 + var(--bw-level) * .3)); }
+    .mic::after { border-radius: 0; background: var(--icon); -webkit-mask: var(--phone) center / 54% no-repeat; mask: var(--phone) center / 54% no-repeat;
+      --phone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.5-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1z'/%3E%3C/svg%3E"); }
+    :host([data-phase="active"]) .mic::after { transform: rotate(135deg); }
+    :host([data-phase="active"]) .mic::before { animation: none; }
+    :host([data-phase="connecting"]) .mic::before { inset: -5px; background: conic-gradient(transparent 25%, #040222);
+      -webkit-mask: radial-gradient(closest-side, transparent 86%, #000 88%); mask: radial-gradient(closest-side, transparent 86%, #000 88%); }
+    .card .mute { width: 64px; height: auto; border: 0; border-radius: 18px; background: #fff; color: #040222; box-shadow: 0 6px 0 #a49bd0; }
+    .card .mute svg { width: 28px; height: 28px; }
+    .card .mute[aria-pressed="true"] { background: #f4d926; color: #040222; box-shadow: 0 6px 0 #a08a00; }
+    /* A soft ring, a few times while the button waits, then still. */
+    :host([data-phase="idle"]) .main::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; animation: ring 2s ease-out 1s 4; }
+    @keyframes ring { from { box-shadow: 0 0 0 0 rgb(47 209 111 / .6); } to { box-shadow: 0 0 0 16px rgb(47 209 111 / 0); } }
+    @media (max-width: 72rem) and (min-width: 52.01rem) {
+      .card .main { gap: 14px; padding-inline: 16px; }
+      .card .mic { width: 52px; height: 52px; }
+      .card .heading { font-size: 25px; }
+      .card .status { font-size: 14px; }
+    }
+    @media (max-height: 50rem) and (min-width: 52.01rem) { .card .main { min-height: 96px; padding-block: 10px; } }
+    @media (max-width: 52rem) {
+      .card { gap: 10px; }
+      .card .main { min-height: 84px; gap: 14px; padding: 10px 14px; border-radius: 16px; }
+      .card .mic { width: 50px; height: 50px; }
+      .card .heading { font-size: 23px; }
+      .card .status { font-size: 14px; line-height: 1.3; }
+      .card .mute { width: 56px; border-radius: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card .main { transition: none; }
+      :host .main::after { animation: none !important; }
+    }`;
+  // Each state: big words, small words, and help shown under the button if the call failed.
+  const WORDS = {
+    idle: ["Call Asha now", "Free test call in your browser. No phone needed."],
+    connecting: ["Connecting…", "Allow the microphone if asked. Press to cancel."],
+    active: ["End call", "Asha is on the line. Press here to hang up."],
+    ended: ["Call Asha again", "That call has ended. Pick your next case."],
+    "mic-blocked": ["Try again", "Your microphone is blocked.", "Open the site settings beside the web address, allow the microphone, then press Try again."],
+    busy: ["Try again", "All lines are busy right now.", "Wait a minute, then press Try again."],
+    unavailable: ["Try again", "Calls aren’t available right now.", "Wait a minute, then press Try again."],
+    failed: ["Try again", "The call didn’t connect.", "Check your connection, then press Try again."]
+  };
   customElements.whenDefined("bolna-widget").then(() => {
-    const root = document.querySelector("bolna-widget")?.shadowRoot;
+    const widget = document.querySelector("bolna-widget");
+    const root = widget?.shadowRoot;
     if (!root) return;
-    try {
-      const compact = new CSSStyleSheet();
-      compact.replaceSync(`.card { width: 100%; }
-      @media (max-width: 52rem), (max-height: 50rem) {
-        :host { display: block; }
-        .card { flex-direction: row; width: 100%; padding: 8px 12px; border-radius: 12px; }
-        .card .main { flex-direction: row; padding: 0; }
-        .card .mic { width: 48px; height: 48px; }
-        .card .text { align-items: flex-start; text-align: left; }
-      }`);
-      root.adoptedStyleSheets = [...root.adoptedStyleSheets, compact];
-    } catch (e) { /* older browsers keep the tall card */ }
+    const look = document.createElement("style");
+    look.textContent = LOOK;
+    root.append(look);
+    let last = "idle";
+    const say = () => {
+      const phase = widget.dataset.phase;
+      const [big, small, help] = WORDS[phase === "idle" && last === "active" ? "ended" : phase] || WORDS.failed;
+      root.querySelector(".heading").textContent = big;
+      root.querySelector(".status").textContent = small;
+      root.querySelector(".main").setAttribute("aria-label", big.replace("…", "") + ". " + small);
+      const status = document.getElementById("status");
+      status.hidden = !help;
+      if (help) status.textContent = help;
+      last = phase;
+    };
+    new MutationObserver(say).observe(widget, { attributes: true, attributeFilter: ["data-phase"] });
+    say();
   });
 
   // On a phone, jumps stop below the sticky call button, whatever its height.
