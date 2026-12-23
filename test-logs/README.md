@@ -32,6 +32,7 @@ Every test of Asha on 23 December 2026, taken from Bolna's call log: 21 voice ca
 | --- | --- |
 | [version-21-rerun.md](version-21-rerun.md) | 16 cases run again on the live version, with the results and values sent |
 | [tool-calls.md](tool-calls.md) | The exact values sent to each tool and the replies, for the 23 calls and chats linked above |
+| [recordings.md](recordings.md) | Audio of the voice calls, to play in the browser |
 | [voice-calls.md](voice-calls.md) | 21 voice calls and attempts, each with our verdict |
 | [chats-1100-to-1129.md](chats-1100-to-1129.md) | 48 chats |
 | [chats-1130-to-1159.md](chats-1130-to-1159.md) | 65 chats |
