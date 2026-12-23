@@ -141,6 +141,17 @@ Every fault found in the voice calls was replayed in chat on version 15 with the
 
 14 voice calls. From the AI request to the first voice: median 0.26 s, worst 0.49 s (79 turns without a lookup). With a lookup, she says "just a moment" at 0.23 s, and the answer comes at a median of 4.3 s, worst 5.2 s (20 turns). Once the lookup request is sent, the answer starts at a median of 0.80 s, worst 1.07 s (21 lookups). Bolna's logs don't show when the caller stopped speaking, so the wait a caller hears is longer than this. A call cost a median of $0.070, lowest $0.035, highest $0.222.
 
+**Where the 4.3 seconds goes.** Medians from 8 lookups in 4 voice calls:
+
+| Part | Time |
+| --- | --- |
+| AI request to her "just a moment" line starting | 0.24 s |
+| Her line playing, before Bolna sends the lookup | 3.60 s |
+| The claim system replying | 0.54 s |
+| Reply to her answer starting | 0.27 s |
+
+So the caller hears her for most of that time, not silence. The claim system is not the slow part. A shorter line is the next fix: "Let me check the status of your claim" took 2.04 s, and the longer line that replaced it takes about 3 s.
+
 ## Early test log, versions 4 to 8
 
 A blank row means the case has not been run or recorded yet.
