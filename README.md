@@ -1,0 +1,105 @@
+# Acko motor claim voice agent (MRS #4)
+
+Mesa School · Voice AI final build · 23 December 2026. A case study using a mock API and mock data. Not affiliated with Acko.
+
+## The problem, in one line
+
+A policy holder calls Acko's claim line after an accident. The agent verifies them with policy number and date of birth, then either registers a new claim and reads the claim number slowly, or reads an existing claim's status. It hands over to a human for injury, a dispute or two failed checks. It works in English and Hindi.
+
+## Links
+
+| What | Link |
+| --- | --- |
+| Web call link | TODO |
+| 60-second recording of one full call | TODO |
+| Pitch deck | TODO |
+| Eval set and test log | [eval-set.md](eval-set.md) |
+| System prompt | [prompt.md](prompt.md) (English), [prompt-hindi.md](prompt-hindi.md) (Hindi) |
+| Tool JSON | [tools/](tools/) |
+
+The Bolna API key is in the submission sheet only. The tool JSON here has `<CLASS_KEY>` in place of the class key.
+
+## Components map
+
+The map starts at the trigger, an inbound call to the claim line. It ends at one of the outcomes in the brief.
+
+```mermaid
+flowchart LR
+    caller["Caller: phone or web call"] --> stt["STT: speech to text, English + Hindi"]
+    stt --> llm["LLM + system prompt: steps and gates"]
+    llm --> tts["TTS: text to speech, English + Hindi voice"]
+    tts --> caller
+    llm -- "GET, after policy no. + DOB" --> v["verify_policy"]
+    llm -- "GET, verified caller" --> s["get_claim_status"]
+    llm -- "POST, only after a clear yes" --> f["file_claim"]
+    llm -- "injury, dispute, 2 failed checks, tool failure" --> t["Transfer Call: human"]
+    v --> api[("Mock claim API on Railway")]
+    s --> api
+    f --> api
+```
+
+### The call, step by step
+
+| Step | What happens | Tool | Gate |
+| --- | --- | --- | --- |
+| 1 | Greet, say it is an AI assistant, offer English or Hindi, then follow the caller's language | none | Injury at any point means the 112 line, then transfer |
+| 2 | Policy number, then date of birth | `verify_policy` | Nothing is shared before `verified` is true. A second failure means transfer. |
+| 3 | New claim or status? | none | none |
+| 4a | New claim: is anyone hurt? Then date, damage type, what happened | none | Injury means transfer at once. A lapsed policy means no filing. |
+| 5a | Read back all four details, ask for a clear yes | `file_claim` | Called only after a clear yes, and only once |
+| 6a | Read the claim ID one character at a time, then the next step | none | none |
+| 4b | Status: claim ID from `open_claims` or from the caller | `get_claim_status` | The claim's `policy_number` must match the verified policy |
+| 5b | Status, next step, missing documents | none | No amount, ever |
+
+### Outcomes: every call ends in exactly one
+
+| Outcome | When |
+| --- | --- |
+| `CLAIM_FILED` | `file_claim` returned `registered: true` and the claim ID was read slowly |
+| `STATUS_GIVEN` | The status, next step and documents were read for the caller's own claim |
+| `NOT_OWN_CLAIM` | The claim belongs to another policy, so nothing was shared |
+| `LAPSED_RENEWAL_OFFERED` | The policy is lapsed, so no claim was filed and a renewal call was offered |
+| `TRANSFERRED` | Injury, dispute, two failed checks, a tool failure or the caller asked for a human |
+| `NOT_VERIFIED_ENDED` | The caller could not be verified and left before a transfer |
+
+## Stack
+
+| Part | Choice | Why |
+| --- | --- | --- |
+| LLM | Azure gpt-4.1-mini (planned; update if testing changes it) | Bolna's low-latency pick. Scores are due by 28 Dec 2026, before Bolna retires the model on 31 Dec. After that, move to another model |
+| STT | English: Deepgram nova-3. Hindi: Deepgram nova-2 or Sarvam | Bolna's docs list nova-3 as English only |
+| TTS | ElevenLabs, one English and one Hindi voice | Native voice for each language |
+| Telephony | Plivo / Bolna web call | Default |
+| Temperature | 0.3 | Same facts and rules on every call |
+| Endpointing | Start at 300 ms, raise it if callers reading long numbers get cut off | TODO: record the final value and why |
+
+## Results
+
+| Measure | Value |
+| --- | --- |
+| Eval cases passed | TODO, out of the cases run |
+| Reply delay, median and worst | TODO, from Bolna Call History |
+| Cost per call | TODO, from Bolna |
+
+## Set-up
+
+1. Create the agent in Bolna Agent Studio. In the Agent tab, add English (default) and Hindi. Paste [prompt.md](prompt.md) into the English tab and [prompt-hindi.md](prompt-hindi.md) into the Hindi tab. If your account shows one shared prompt, use the English one only.
+   - English welcome message: "Hello, this is Asha, Acko's AI claim assistant. This call may be recorded. You can speak in English or Hindi. May I have your policy number, please?"
+   - Hindi welcome message: "नमस्ते, मैं आशा, Acko की AI claim assistant हूँ। यह call record हो सकती है। आप हिंदी या English में बात कर सकते हैं। कृपया अपना policy number बताइए।"
+2. In the Languages tab, give each language its own transcriber and native voice. Set switching to "requested or auto detected".
+3. In the Tools tab, choose Write manually and paste each file in [tools/](tools/). Replace `<CLASS_KEY>` with the class key from the domain pack. Save after each tool.
+4. Add Bolna's Transfer Call tool with the handoff number in +91 format. Save.
+   - Description: "Transfer at once when anyone is hurt, the caller disputes a decision or says a claim was handled unfairly, two identity checks have failed, or the caller asks for a human. Also use it when the caller accepts your offer of a colleague."
+   - Pre-tool message, English: "I am connecting you to a colleague now. Please stay on the line."
+   - Pre-tool message, Hindi: "मैं आपको हमारे साथी से connect कर रही हूँ। कृपया line पर बने रहिए।"
+5. Test in Chat, then Web Call, then a phone call. Transfer needs a phone call.
+
+## Known limits
+
+- `file_claim` saves nothing in this mock API. The claim number changes with the wording, and a filed claim can't be looked up afterwards.
+- The pack has no slow or 500 record. The failure path is tested with a copy of the tool that uses a wrong key, which returns 401. A slow reply can only be observed, not forced.
+- Only the prompt stops the agent reading out another customer's claim. In production, the API should enforce it.
+- A policy number and date of birth can both be known by someone else. In production, add a one-time code.
+- The agent offers a renewal call, but no tool books one.
+- Today's date is written into the prompt, so it must be updated for calls on another day.
+- TODO: add what failed in testing.
