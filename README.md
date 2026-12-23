@@ -10,6 +10,7 @@ A policy holder calls Acko's claim line after an accident. The agent verifies th
 
 | What | Link |
 | --- | --- |
+| Bolna agent ID | 8ceaf357-342f-4c25-98aa-8891d0f5244b |
 | Web call link | TODO |
 | 60-second recording of one full call | TODO |
 | Pitch deck | TODO |
@@ -66,12 +67,12 @@ flowchart LR
 
 | Part | Choice | Why |
 | --- | --- | --- |
-| LLM | Azure gpt-4.1-mini (planned; update if testing changes it) | Bolna's low-latency pick. Scores are due by 28 Dec 2026, before Bolna retires the model on 31 Dec. After that, move to another model |
-| STT | English: Deepgram nova-3. Hindi: Deepgram nova-2 or Sarvam | Bolna's docs list nova-3 as English only |
-| TTS | ElevenLabs, one English and one Hindi voice | Native voice for each language |
+| LLM | Gemma 4 26B, Bolna's default | Low cost, routed in India, and not affected by the GPT-4.1 mini shutdown on 31 Dec 2026 |
+| STT | English: Deepgram nova-3. Hindi: Bolna Syl | Bolna's defaults for each language. Its docs list nova-3 as English only |
+| TTS | ElevenLabs Turbo/Flash v2.5. English: Tarini. Hindi: Tripti | A native Indian voice for each language. Tarini is described as trained on numbers |
 | Telephony | Plivo / Bolna web call | Default |
 | Temperature | 0.3 | Same facts and rules on every call |
-| Endpointing | Start at 300 ms, raise it if callers reading long numbers get cut off | TODO: record the final value and why |
+| Pauses | Endpointing 300 ms, linear delay 400 ms | Gives callers time to read long numbers. TODO: record any change after testing |
 
 ## Results
 
@@ -83,7 +84,7 @@ flowchart LR
 
 ## Set-up
 
-1. Create the agent in Bolna Agent Studio. In the Agent tab, set English as the default language and add Hindi. Paste [prompt.md](prompt.md) into the canvas, mark each spoken line for translation, and check the Hindi against the table in that file.
+1. Create the agent in Bolna Agent Studio. In the Agent tab, set English as the default language and add Hindi. Paste the block from [prompt.md](prompt.md) into the canvas.
    - English welcome message: "Hello, this is Asha, Acko's AI claim assistant. This call may be recorded. You can speak in English or Hindi. May I have your policy number, please?"
    - Hindi welcome message: "नमस्ते, मैं आशा, Acko की AI claim assistant हूँ। यह call record हो सकती है। आप हिंदी या English में बात कर सकते हैं। कृपया अपना policy number बताइए।"
 2. In the Languages tab, give each language its own transcriber and native voice. Set switching to "requested or auto detected".
