@@ -125,8 +125,8 @@
 <script>
   // The public key can only start calls from this site, within its own limits.
   // Never put a Bolna API key (it starts with "bn-") in this file.
-  const PUBLIC_KEY = "";
-  const AGENT_ID = "";
+  const PUBLIC_KEY = "pk_d9a526b44309d6f17df9fce8fcce3089";
+  const AGENT_ID = "8ceaf357-342f-4c25-98aa-8891d0f5244b";
 
   if (PUBLIC_KEY.startsWith("pk_") && AGENT_ID) {
     const box = document.getElementById("call");
@@ -139,7 +139,7 @@
     for (const name in settings) widget.setAttribute(name, settings[name]);
     widget.addEventListener("error", (event) => {
       status.hidden = false;
-      status.textContent = "The call didn’t start (" + event.detail.code + "). Allow the microphone, then try again.";
+      status.textContent = "The call didn’t start (" + (event.detail?.code || "unknown error") + "). Allow the microphone, then try again.";
     });
     widget.addEventListener("call-start", () => { status.hidden = true; });
     status.hidden = true;
