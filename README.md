@@ -46,8 +46,8 @@ flowchart LR
 | 1 | Greet, offer English or Hindi, then follow the caller's language | none | Injury at any point means the 112 line, then transfer |
 | 2 | Policy number, then date of birth | `verify_policy` | Nothing is shared before `verified` is true. A second failure means transfer. |
 | 3 | New claim or status? | none | none |
-| 4a | New claim: is anyone hurt? Then date, damage type, what happened | none | Injury means transfer at once. A lapsed policy means no filing. |
-| 5a | Read back all four details, ask for a clear yes | `file_claim` | Called only after a clear yes, and only once |
+| 4a | New claim: is anyone hurt? (asked only if not already said) Then date, damage type, what happened | none | Injury means transfer at once. A lapsed policy means no filing. |
+| 5a | Read back the date, damage type and what happened, ask for a clear yes | `file_claim` | Called only after a clear yes, and only once |
 | 6a | Read the claim ID one character at a time, then the next step | none | none |
 | 4b | Status: claim ID from `open_claims` or from the caller | `get_claim_status` | The claim's `policy_number` must match the verified policy |
 | 5b | Status, next step, missing documents | none | No amount, ever |
@@ -73,7 +73,7 @@ flowchart LR
 | Telephony | Plivo / Bolna web call | Default |
 | Temperature | 0.3 | Same facts and rules on every call |
 | Clarity | Background noise off, English voice speed 0.9 | On the first phone call the policy number was hard to hear |
-| Pauses | Endpointing 300 ms, linear delay 400 ms | Gives callers time to read long numbers. TODO: record any change after testing |
+| Pauses | Endpointing 300 ms, linear delay 400 ms | Gives callers time to read long numbers. Unchanged after testing: a longer delay would slow every reply |
 
 ## Results
 

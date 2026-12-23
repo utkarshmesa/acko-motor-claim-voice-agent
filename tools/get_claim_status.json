@@ -10,7 +10,7 @@
     "properties": {
       "claim_id": {
         "type": "string",
-        "description": "Claim ID in the format CLM-5002. If the caller says only the digits, send the digits."
+        "description": "Claim ID as CLM- and then four digits. If the caller says only the digits, send the digits."
       }
     },
     "required": [
