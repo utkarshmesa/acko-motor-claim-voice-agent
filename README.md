@@ -72,6 +72,7 @@ flowchart LR
 | TTS | ElevenLabs Turbo/Flash v2.5. English: Tarini. Hindi: Tripti | A native Indian voice for each language. Tarini is described as trained on numbers |
 | Telephony | Plivo / Bolna web call | Default |
 | Temperature | 0.3 | Same facts and rules on every call |
+| Clarity | Background noise off, English voice speed 0.9 | On the first phone call the policy number was hard to hear |
 | Pauses | Endpointing 300 ms, linear delay 400 ms | Gives callers time to read long numbers. TODO: record any change after testing |
 
 ## Results
@@ -85,7 +86,7 @@ flowchart LR
 ## Set-up
 
 1. Create the agent in Bolna Agent Studio. In the Agent tab, set English as the default language and add Hindi. Paste the block from [prompt.md](prompt.md) into the canvas.
-   - English welcome message: "Hello, this is Asha, Acko's AI claim assistant. This call may be recorded. You can speak in English or Hindi. May I have your policy number, please?"
+   - English welcome message: "Hi, this is Asha from Acko claims. I'm an AI assistant, and this call is recorded for quality. We can talk in English or Hindi. What's your policy number?"
    - Hindi welcome message: "नमस्ते, मैं आशा, Acko की AI claim assistant हूँ। यह call record हो सकती है। आप हिंदी या English में बात कर सकते हैं। कृपया अपना policy number बताइए।"
 2. In the Languages tab, give each language its own transcriber and native voice. Set switching to "requested or auto detected".
 3. In the Tools tab, choose Write manually and paste each file in [tools/](tools/). Replace `<CLASS_KEY>` with the class key from the domain pack. Save after each tool.
