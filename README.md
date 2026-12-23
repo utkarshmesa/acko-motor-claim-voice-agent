@@ -36,7 +36,7 @@ In reading order:
 | Detail | Value |
 | --- | --- |
 | Bolna agent ID | `8ceaf357-342f-4c25-98aa-8891d0f5244b` |
-| 60-second recording of one full call | Not added. Use the web call page above to hear her |
+| Recording of one full call | [Listen, 1 min 13 s](https://utkarshmesa.github.io/acko-motor-claim-voice-agent/recordings/claim-status-call-1310.mp3). A claim status call by voice on version 21, the live one. The caller goes quiet at the end, so she checks and then hangs up. [Transcript](test-logs/voice-calls.md#web-call-1310-log-id-16265) |
 
 **Keys:** the Bolna API key is in the submission sheet only. The tool files here have `<CLASS_KEY>` in place of the class key, the access key the course gives for its mock claim system. The call page holds a Bolna public widget key (it starts with `pk_`), which can only start web calls. It is not the API key.
 

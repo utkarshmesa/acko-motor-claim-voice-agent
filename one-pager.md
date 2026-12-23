@@ -8,6 +8,8 @@ Mesa School, MRS #4 (a course assignment), Section B. Utkarsh Bijraniya, 23 Dece
 
 **Try her:** https://utkarshmesa.github.io/acko-motor-claim-voice-agent/ (17 test cases are listed beside the call button)
 
+**Hear a real test call:** [1 min 13 s, claim status](https://utkarshmesa.github.io/acko-motor-claim-voice-agent/recordings/claim-status-call-1310.mp3)
+
 | Item | Where |
 | --- | --- |
 | Agent ID | `8ceaf357-342f-4c25-98aa-8891d0f5244b` |
